@@ -15,7 +15,7 @@
 <title>Sea To University</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bai+Jamjuree:ital,wght@0,500;0,600;0,700;1,500;1,600&family=IBM+Plex+Sans+Thai:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<script>try{var t=localStorage.getItem('sea2uni-theme');if(t&&t!=='auto')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{(function(){var p=localStorage.getItem('sea2uni-theme')||'auto',m=localStorage.getItem('sea2uni-mode')||'',D=['galaxy','ocean-night'];if(p==='auto'||p==='light'||p==='dark'){if(!m)m=p;p='ocean'}if(!m)m='light';var dk=D.indexOf(p)>=0||m==='dark'||(m==='auto'&&window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches);var v=D.indexOf(p)>=0?p:p==='ocean'?(m==='auto'?'':dk?'dark':'light'):(dk?p+'-dark':p);if(v)document.documentElement.setAttribute('data-theme',v);var f=localStorage.getItem('sea2uni-fx');if(f==='off'||(f!=='on'&&window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))document.documentElement.classList.add('nofx')})()}catch(e){}</script>
 <style>
 html{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0}
@@ -379,6 +379,89 @@ tr.tnrow td{padding-top:0;background:var(--bg)}
 .fbq textarea{font:inherit;font-size:.9rem;color:var(--fg);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:8px;min-height:80px;resize:vertical}
 a.btn{text-decoration:none;display:inline-block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
+/* ===== v26: ธีมโหมดมืดของซากุระ มินต์ พระอาทิตย์ตก ===== */
+:root[data-theme="sakura-dark"]{--bg:#1d1418; --surface:#281c21; --line:#3f2c34; --fg:#f5e6eb; --muted:#c3a2ae;
+  --accent:#f28cb5; --accent-soft:#4a2433; --teal:#f28cb5; --teal-soft:#4a2433; --olive:#f7a6c6; --sand:#f3b9cf; --warn:#f0965e; --warn-soft:#3a2518; --exam:#f27b91; --exam-soft:#3d1c24;
+  --c0:#6cc48a; --c1:#a6cc5c; --c2:#8ea4f2; --c3:#cf8de2; --c4:#eba06a; --c5:#ee84b0; --c6:#5fc6d6; --c7:#e0c454; --c8:#d1ab78; --c9:#a9b3f0; --c10:#66d1ac; --c11:#ee9a86; color-scheme:dark}
+:root[data-theme="mint-dark"]{--bg:#0d1a16; --surface:#13251f; --line:#22403a; --fg:#e2f3ec; --muted:#93b5a8;
+  --accent:#4fd1a1; --accent-soft:#14382c; --teal:#4fd1a1; --teal-soft:#14382c; --olive:#7fe3be; --sand:#6fd6b0; --warn:#f0965e; --warn-soft:#3a2518; --exam:#f27b91; --exam-soft:#3d1c24;
+  --c0:#6cc48a; --c1:#a6cc5c; --c2:#8ea4f2; --c3:#cf8de2; --c4:#eba06a; --c5:#ee84b0; --c6:#5fc6d6; --c7:#e0c454; --c8:#d1ab78; --c9:#a9b3f0; --c10:#66d1ac; --c11:#ee9a86; color-scheme:dark}
+:root[data-theme="sunset-dark"]{--bg:#1c120e; --surface:#271a14; --line:#3f2a20; --fg:#f8e9e0; --muted:#c3a493;
+  --accent:#ff8a5c; --accent-soft:#4a2618; --teal:#ff8a5c; --teal-soft:#4a2618; --olive:#ffa36f; --sand:#f5b56b; --warn:#f2a0c0; --warn-soft:#3d1c2a; --exam:#f27b91; --exam-soft:#3d1c24;
+  --c0:#6cc48a; --c1:#a6cc5c; --c2:#8ea4f2; --c3:#cf8de2; --c4:#eba06a; --c5:#ee84b0; --c6:#5fc6d6; --c7:#e0c454; --c8:#d1ab78; --c9:#a9b3f0; --c10:#66d1ac; --c11:#ee9a86; color-scheme:dark}
+:root[data-theme="sakura-dark"],:root[data-theme="mint-dark"],:root[data-theme="sunset-dark"]{--prim:#6cc48a;--prim-soft:#16301f}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px}
+.skin{display:flex;flex-direction:column;gap:8px;text-align:left;padding:10px;border-radius:14px;border:2px solid var(--line);background:var(--surface);color:var(--fg);cursor:pointer;font:inherit}
+.skin[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent) 22%,transparent)}
+.skin .pv{height:58px;border-radius:10px;padding:8px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid rgba(0,0,0,.08)}
+.skin .pv i{display:block;height:7px;border-radius:4px}.skin .pv .row1{display:flex;gap:4px}.skin .pv .row1 i{flex:1}
+.skin b{font-family:var(--display);font-size:.98rem}.skin small{color:var(--muted);font-size:.78rem;line-height:1.3}
+.segrow{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:var(--surface)}
+.seg button{font:inherit;font-size:.88rem;min-height:40px;padding:6px 14px;border:0;background:none;color:var(--fg);cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--surface);font-weight:600}
+/* ===== v26: เมนูด้านล่าง 5 ปุ่ม (มือถือ) / แถบแท็บด้านบน (จอกว้าง) ===== */
+nav#tabs .ti,nav#tabs .ts{display:none}
+nav#tabs .tbadge{margin-left:5px}
+@media (max-width:720px){
+ nav#tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:2px;border-bottom:0;border-top:1px solid var(--line);
+  background:var(--surface);background:color-mix(in srgb,var(--surface) 88%,transparent);-webkit-backdrop-filter:blur(14px) saturate(1.4);backdrop-filter:blur(14px) saturate(1.4);
+  padding:6px 6px calc(6px + env(safe-area-inset-bottom));overflow:visible;box-shadow:0 -8px 24px -18px rgba(0,0,0,.45)}
+ nav#tabs button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;padding:2px 0;min-height:52px;border:0;border-radius:14px;font-size:.72rem;position:relative;-webkit-tap-highlight-color:transparent}
+ nav#tabs .ti{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;transition:background .25s ease,transform .2s ease}
+ nav#tabs .ti svg{width:23px;height:23px}
+ nav#tabs .tl{display:none}nav#tabs .ts{display:block;white-space:nowrap;line-height:1.1}
+ nav#tabs button[aria-selected="true"]{color:var(--accent);font-weight:700}
+ nav#tabs button[aria-selected="true"] .ti{background:var(--accent-soft)}
+ nav#tabs button:active .ti{transform:scale(.9)}
+ nav#tabs .tbadge{position:absolute;top:0;left:calc(50% + 8px);margin:0;box-shadow:0 0 0 2px var(--surface)}
+ .wrap{padding-bottom:calc(100px + env(safe-area-inset-bottom))}
+ .stfab{bottom:calc(86px + env(safe-area-inset-bottom))!important}
+}
+/* ===== v26: เทอม ตารางเรียน เกรด ===== */
+.termbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.termbar select,.gpick select{font:inherit;font-weight:600;font-size:1rem;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--fg);max-width:100%;min-height:44px}
+.termbar .btn{min-height:44px}
+.gcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--surface);display:flex;flex-direction:column;gap:8px}
+.gcard h3{margin:0;font-size:1rem}
+.gform{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.gform select,.gform input,.gtbl select{font:inherit;font-size:.9rem;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)}
+.gform input.gname{flex:1 1 160px;min-width:0}
+.gtbl{width:100%;border-collapse:collapse;font-size:.88rem}.gtbl th,.gtbl td{padding:6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:middle}
+.gtbl th{font-size:.75rem;color:var(--muted);font-weight:600}.gtbl td.n{font-family:var(--mono);text-align:right;white-space:nowrap}.gtbl th.n{text-align:right}
+.ggrade{display:inline-block;min-width:34px;text-align:center;font-weight:700;border-radius:6px;padding:1px 6px;background:var(--accent-soft)}
+.ggrade.lo{background:var(--exam-soft);color:var(--exam)}.ggrade.na{background:none;color:var(--muted);font-weight:400}
+.gbar{display:grid;grid-template-columns:86px minmax(0,1fr) 44px;gap:8px;align-items:center;font-size:.85rem}
+.gbar .pt{position:relative;height:12px;border-radius:6px;background:var(--line);overflow:visible}.gbar .pt i{display:block;height:100%;background:var(--accent);border-radius:6px}
+.gbar .pt b{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--fg);opacity:.55}
+.gtarget{width:88px;font:inherit;font-size:1.3rem;font-weight:700;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg);padding:2px 6px}
+.gpick{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.gradesec{margin-top:6px;border-top:2px dashed var(--line);padding-top:16px}
+.goalcard{display:flex;gap:10px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:12px 14px;border-radius:12px;border:1.5px solid var(--accent);background:var(--surface)}
+.goalcard>div{display:flex;flex-direction:column;flex:1 1 200px}
+.tt{display:flex;flex-direction:column;gap:6px}
+.ttday{display:grid;grid-template-columns:84px minmax(0,1fr);gap:10px;align-items:start;padding:8px 10px;border-radius:10px;border:1px solid var(--line);border-left:6px solid var(--dc);background:color-mix(in srgb,var(--dc) 8%,var(--surface))}
+.ttday .tk{display:flex;flex-wrap:wrap;gap:6px}.ttday .tk span{display:inline-flex;gap:6px;align-items:center;font-size:.88rem;padding:3px 9px;border-radius:8px;border:1px solid var(--line);background:var(--surface)}
+.ttday .tk em{font-style:normal;font-family:var(--mono);font-size:.78rem;color:var(--muted)}
+.dayblk .kadd{margin:6px 0 2px;color:var(--accent);font-weight:600;border-style:dashed}
+.rpc .rpn{font-size:.82rem;color:var(--muted);background:var(--accent-soft);border-radius:8px;padding:6px 10px}
+.ttask{display:flex;flex-direction:column;gap:8px}
+.odpill{font-size:.75rem;font-weight:700;color:#fff;background:var(--exam);border-radius:99px;padding:1px 9px;vertical-align:middle}
+.xbtns{display:flex;gap:6px;flex-wrap:wrap}
+.ckline{display:flex;align-items:center;gap:8px;min-height:40px;font-size:.92rem}.ckline input{width:20px;height:20px;accent-color:var(--accent)}
+.backbar{display:flex}
+/* ===== v26: ลูกเล่นเคลื่อนไหว (ปิดได้ในหน้าตั้งค่า) ===== */
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes tabpop{0%{transform:scale(.75)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+@keyframes donepop{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.12)}100%{transform:scale(1);opacity:1}}
+html:not(.nofx) #view.enter>*{animation:rise .45s cubic-bezier(.2,.7,.2,1) both}
+html:not(.nofx) #view.enter>*:nth-child(2){animation-delay:.05s}html:not(.nofx) #view.enter>*:nth-child(3){animation-delay:.1s}html:not(.nofx) #view.enter>*:nth-child(n+4){animation-delay:.15s}
+@media (max-width:720px){html:not(.nofx) nav#tabs button[aria-selected="true"] .ti{animation:tabpop .35s ease}}
+html:not(.nofx) .row.study.done .donebadge{animation:donepop .45s ease both}
+html:not(.nofx) .tile,html:not(.nofx) .skin{transition:transform .2s ease,box-shadow .2s ease}
+html:not(.nofx) .skin:hover{transform:translateY(-2px)}
+html.nofx *,html.nofx *::before,html.nofx *::after{animation:none!important;transition:none!important}
+#themeSec{margin-bottom:12px}
 </style>
 </head>
 <body>
@@ -393,12 +476,11 @@ a.btn{text-decoration:none;display:inline-block}
     <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap"><button class="btn primary" id="installBtn" hidden>ติดตั้งแอป</button><div class="count" id="count"></div></div>
   </header>
   <nav role="tablist" id="tabs">
-    <button role="tab" data-tab="day" aria-selected="true">แผนรายวัน</button>
-    <button role="tab" data-tab="task" aria-selected="false">งานที่ต้องส่ง<span class="tbadge" id="tbadge" hidden></span></button>
-    <button role="tab" data-tab="plan" aria-selected="false">ภาพรวม</button>
-    <button role="tab" data-tab="subj" aria-selected="false">สอบในโรงเรียน</button>
-    <button role="tab" data-tab="goal" aria-selected="false" id="goaltab">เป้าหมาย</button>
-    <button role="tab" data-tab="sched" aria-selected="false">ตารางเรียนและตั้งค่า</button>
+    <button role="tab" data-tab="day" aria-selected="true"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="3"/><path d="M3.5 10h17M8 3v4M16 3v4"/><path d="M9 15l2 2 4-4"/></svg></span><span class="tl">วันนี้</span><span class="ts">วันนี้</span><span class="tbadge" id="tbadge" hidden></span></button>
+    <button role="tab" data-tab="plan" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4.5h11.5A2.5 2.5 0 0 1 19 7v13H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 17.5A2.5 2.5 0 0 1 7.5 15H19"/><path d="M9 8.5h6"/></svg></span><span class="tl">ตารางอ่าน</span><span class="ts">ตารางอ่าน</span></button>
+    <button role="tab" data-tab="cls" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="4.5" width="17" height="16" rx="2.5"/><path d="M3.5 9.5h17M9.5 9.5v11M15 9.5v11M3.5 15h17"/></svg></span><span class="tl">ตารางเรียน</span><span class="ts">ตารางเรียน</span></button>
+    <button role="tab" data-tab="exam" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4 2.5 8.5 12 13l9.5-4.5z"/><path d="M6.5 10.5v4.2c0 1.4 2.5 2.8 5.5 2.8s5.5-1.4 5.5-2.8v-4.2"/><path d="M21.5 8.5v5"/></svg></span><span class="tl">ตารางสอบและเกรด</span><span class="ts">สอบ/เกรด</span></button>
+    <button role="tab" data-tab="sched" aria-selected="false"><span class="ti"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/></svg></span><span class="tl">ตั้งค่า</span><span class="ts">ตั้งค่า</span></button>
   </nav>
   <div id="news" class="news" hidden></div>
   <div id="installGuide" class="ig" hidden></div>
@@ -485,6 +567,7 @@ function normalize(x){
   if(!Array.isArray(x.tasks))x.tasks=[];
   if(!x.teachers)x.teachers={};
   if(!x.since)x.since=ds(new Date());
+  if(!Array.isArray(x.terms))x.terms=[];
   if(x.level&&!x.goal)x.goal=newGoal(x.level);
   if(x.setupDone==null)x.setupDone=!!(x.subjList&&x.subjList.length);
   return x;
@@ -496,8 +579,8 @@ if(!S.since){S.since=ds(new Date());try{localStorage.setItem(KEY,JSON.stringify(
 // ใส่ลิงก์ Google Form ตรงนี้ถ้ามี เช่น 'https://forms.gle/xxxx' ถ้าว่างไว้ ผู้ใช้จะส่งความเห็นผ่าน LINE แทน
 const FEEDBACK_FORM='';
 // ใส่ลิงก์ LINE OA ตรงนี้ เช่น 'https://lin.ee/xxxx' ถ้าว่างไว้ ปุ่มติดตาม LINE จะซ่อนทั้งหมด
-// เลขเวอร์ชันที่แสดงท้ายแอป ให้ตรงกับชื่อแคชใน sw.js (sea2uni-v24)
-const APP_VER='v25';
+// เลขเวอร์ชันที่แสดงท้ายแอป ให้ตรงกับชื่อแคชใน sw.js (sea2uni-v26)
+const APP_VER='v26';
 const LINE_OA='';
 // กลุ่ม LINE OpenChat ของผู้ใช้แอป (ห้องเดียว ม.ต้น + ม.ปลาย) ใส่ลิงก์เชิญ เช่น 'https://line.me/ti/g2/xxxx' ถ้าว่างไว้ ปุ่มเข้ากลุ่มจะซ่อนทั้งหมด
 const LINE_GROUP='';
@@ -573,7 +656,7 @@ function goalQuota(){
 const weekKey=d=>{const x=pd(d),wd=(x.getDay()+6)%7;return addD(d,-wd)};
 const goalPhase=d=>{const w=(dIdx(S.goal.examDate)-dIdx(d))/7;return w>16?'base':w>6?'prac':'mock'};
 const PHASE={base:'ทบทวนเนื้อหา',prac:'ทำโจทย์แนวข้อสอบ',mock:'ข้อสอบเก่าจับเวลา'};
-const PTIP={base:'ทบทวนเนื้อหาทีละหัวข้อ สรุปสูตรหรือคำสำคัญลงสมุด',prac:'ทำโจทย์แนวข้อสอบ จดข้อที่ผิดไว้ทบทวน',mock:'ทำข้อสอบเก่าแบบจับเวลาจริง แล้วบันทึกคะแนนในแท็บเป้าหมาย'};
+const PTIP={base:'ทบทวนเนื้อหาทีละหัวข้อ สรุปสูตรหรือคำสำคัญลงสมุด',prac:'ทำโจทย์แนวข้อสอบ จดข้อที่ผิดไว้ทบทวน',mock:'ทำข้อสอบเก่าแบบจับเวลาจริง แล้วบันทึกคะแนนในหน้าเป้าหมาย (แท็บสอบ/เกรด)'};
 const schoolSoon=d=>active().some(s=>{const e=S.subjects[s.c].exam;return e>=d&&e<=addD(d,7)});
 const planEnd=()=>[lastExam(),...S.plan.map(x=>x.date)].sort().pop();
 // สนามสอบ TCAS70 (ตรวจล่าสุด 8 พ.ย. 2569) ปีหน้าแก้แค่ตรงนี้: ชื่อรุ่น วันสอบ และรายวิชา
@@ -628,7 +711,7 @@ function newsItems(){
   return out.filter(x=>!hid.has(x.id)).sort((a,b)=>a.sort-b.sort);
 }
 function renderNews(){
-  const el=$('news');if(!el)return;const it=S.level?newsItems():[];
+  const el=$('news');if(!el)return;const it=S.level&&tab==='day'&&!pvReport?newsItems():[];
   if(!it.length){el.hidden=true;return}
   if(newsIdx>=it.length)newsIdx=0;const x=it[newsIdx];
   el.hidden=false;el.className='news'+(x.hot?' hot':'');
@@ -636,7 +719,7 @@ function renderNews(){
   <span class="nnav">${it.length>1?`<button data-news="-1" aria-label="ข่าวก่อนหน้า">‹</button><span class="ncnt">${newsIdx+1}/${it.length}</span><button data-news="1" aria-label="ข่าวถัดไป">›</button>`:''}<button data-newshide="${esc(x.id)}" aria-label="ซ่อนข่าวนี้">×</button></span>`;
 }
 // เลื่อนข่าวเองทุก 7 วินาที หยุดชั่วคราวตอนเอาเมาส์ชี้ และ 20 วินาทีหลังกดเลื่อนเอง
-setInterval(()=>{if(newsHover||Date.now()<newsUntil||document.hidden)return;const n=S.level?newsItems().length:0;if(n>1){newsIdx=(newsIdx+1)%n;renderNews()}},7000);
+setInterval(()=>{if(newsHover||Date.now()<newsUntil||document.hidden||tab!=='day')return;const n=S.level?newsItems().length:0;if(n>1){newsIdx=(newsIdx+1)%n;renderNews()}},7000);
 (()=>{const el=document.getElementById('news');if(!el)return;el.addEventListener('mouseenter',()=>{newsHover=true});el.addEventListener('mouseleave',()=>{newsHover=false})})();
 // ===== รายงานถึงผู้ปกครอง =====
 // ข้อมูลรายงานอยู่ในตัวลิงก์ (#r=...) ไม่ผ่านเซิร์ฟเวอร์ ผู้ปกครองเปิดลิงก์แล้วเห็นหน้ารายงานแบบดูอย่างเดียว
@@ -726,29 +809,39 @@ function repClick(t){
   if(act==='pclose'){const was=pvPreview;hideParent();if(!was){history.replaceState(null,'',location.pathname+location.search)}render();return true}
   return false;
 }
-// ===== ธีมสี (เก็บแยกในคีย์ sea2uni-theme เฉพาะเครื่องนี้) =====
-const THEMES=[
-  {k:'auto',n:'ตามเครื่อง',bg:'linear-gradient(135deg,#f1f6f9 50%,#0d1720 50%)',bar:'#16679f',dot:'#62b4ec'},
-  {k:'light',n:'ทะเลสว่าง',bg:'#f1f6f9',bar:'#16679f',dot:'#1a8aa0'},
-  {k:'dark',n:'ทะเลกลางคืน',bg:'#0d1720',bar:'#62b4ec',dot:'#5fd0dc'},
-  {k:'sakura',n:'ซากุระ',bg:'#fdf1f6',bar:'#c03a78',dot:'#d0558c'},
-  {k:'mint',n:'มินต์',bg:'#ecf8f2',bar:'#12805d',dot:'#1c9a72'},
-  {k:'sunset',n:'พระอาทิตย์ตก',bg:'#fff4e8',bar:'#c4561a',dot:'#d9702f'},
-  {k:'galaxy',n:'กาแล็กซี',bg:'#120d22',bar:'#b097ff',dot:'#e59bff'},
-  {k:'ocean-night',n:'ทะเลเรืองแสง',bg:'#06181d',bar:'#3fd0c9',dot:'#7fd6ff'}];
-const curTheme=()=>{try{return localStorage.getItem('sea2uni-theme')||'auto'}catch(e){return 'auto'}};
-function applyTheme(k){
-  try{localStorage.setItem('sea2uni-theme',k)}catch(e){}
-  if(k==='auto')document.documentElement.removeAttribute('data-theme');else document.documentElement.setAttribute('data-theme',k);
-  const m=document.querySelector('meta[name="theme-color"]');if(m)m.setAttribute('content',getComputedStyle(document.documentElement).getPropertyValue('--bg').trim()||'#16679f');
+// ===== ธีมแอป v26: เลือกชุดสี + โหมดสว่าง/มืด + ลูกเล่นเคลื่อนไหว (เก็บแยกเฉพาะเครื่องนี้: sea2uni-theme, sea2uni-mode, sea2uni-fx) =====
+// ค่าเก่าใน sea2uni-theme (auto/light/dark) อ่านเป็นชุดสี "ทะเล" + โหมดเดิมให้อัตโนมัติ
+const PALS=[
+  {k:'ocean',n:'ทะเล',d:'ฟ้าทะเล สีหลักของแอป',pv:['#f1f6f9','#16679f','#134a78','#ffffff']},
+  {k:'sakura',n:'ซากุระ',d:'ชมพูพาสเทล ละมุนตา',pv:['#fdf1f6','#c03a78','#a3305f','#ffffff']},
+  {k:'mint',n:'มินต์',d:'เขียวมินต์ สดชื่น',pv:['#ecf8f2','#12805d','#0d6448','#ffffff']},
+  {k:'sunset',n:'พระอาทิตย์ตก',d:'ส้มอบอุ่น สดใส',pv:['#fff4e8','#c4561a','#9c4012','#ffffff']},
+  {k:'galaxy',n:'กาแล็กซี',d:'มืดเข้ม ม่วงอวกาศ',dark:true,pv:['#120d22','#b097ff','#cbb9ff','#1d1633']},
+  {k:'ocean-night',n:'ทะเลเรืองแสง',d:'มืด ฟ้าเรืองแสง',dark:true,pv:['#06181d','#3fd0c9','#7fe3dd','#0c252c']}];
+const lsGet=(k,d)=>{try{return localStorage.getItem(k)||d}catch(e){return d}};
+const lsSet=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
+function themeState(){let p=lsGet('sea2uni-theme','auto'),m=lsGet('sea2uni-mode','');
+  if(p==='auto'||p==='light'||p==='dark'){if(!m)m=p;p='ocean'}
+  if(!PALS.some(x=>x.k===p))p='ocean';if(!m)m='light';return {p,m}}
+const DARKQ=window.matchMedia?matchMedia('(prefers-color-scheme: dark)'):{matches:false};
+const motionOn=()=>{const f=lsGet('sea2uni-fx','');return f==='on'||(f!=='off'&&!(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches))};
+function applyTheme(){
+  const {p,m}=themeState(),P=PALS.find(x=>x.k===p),dk=P.dark||m==='dark'||(m==='auto'&&DARKQ.matches);
+  const v=P.dark?p:p==='ocean'?(m==='auto'?'':dk?'dark':'light'):(dk?p+'-dark':p),r=document.documentElement;
+  if(v)r.setAttribute('data-theme',v);else r.removeAttribute('data-theme');
+  r.classList.toggle('nofx',!motionOn());
+  const mt=document.querySelector('meta[name="theme-color"]');if(mt)mt.setAttribute('content',getComputedStyle(r).getPropertyValue('--bg').trim()||'#16679f');
 }
-function themePicker(){const c=curTheme();
-  return `<div class="section" id="themeSec"><h2>ธีมสีของแอป</h2><p class="small muted" style="margin:0">เลือกได้ตามชอบ “ตามเครื่อง” จะสว่างหรือมืดตามการตั้งค่าของมือถือ ธีมนี้ใช้เฉพาะเครื่องนี้</p>
-  <div class="thlist">${THEMES.map(t=>`<button class="thbtn" data-theme-pick="${t.k}" aria-pressed="${c===t.k}"><span class="thsw" style="background:${t.bg}"><b style="background:${t.dot}"></b><i style="background:${t.bar}"></i></span>${t.n}</button>`).join('')}</div></div>`}
+if(DARKQ.addEventListener)DARKQ.addEventListener('change',()=>applyTheme());
+function themePicker(){const {p,m}=themeState(),dk=PALS.find(x=>x.k===p).dark,fx=motionOn();
+  return `<div class="section" id="themeSec"><h2>ธีมแอป</h2><p class="small muted" style="margin:0">เลือกสีที่ชอบ ใช้ได้ทุกหน้า เก็บไว้เฉพาะเครื่องนี้</p>
+  <div class="themes">${PALS.map(x=>`<button class="skin" data-pal="${x.k}" aria-pressed="${x.k===p}"><span class="pv" style="background:${x.pv[0]}"><span class="row1"><i style="background:${x.pv[2]};flex:2"></i><i style="background:${x.pv[1]}"></i></span><i style="background:${x.pv[3]};width:70%"></i><i style="background:${x.pv[1]};width:40%"></i></span><b>${x.n}</b><small>${x.d}</small></button>`).join('')}</div>
+  <div class="segrow"><span>โหมด</span>${dk?'<span class="small muted">ธีมนี้เป็นโหมดมืดอย่างเดียว</span>':`<span class="seg">${[['auto','ตามเครื่อง'],['light','สว่าง'],['dark','มืด']].map(([k,l])=>`<button data-mode="${k}" aria-pressed="${m===k}">${l}</button>`).join('')}</span>`}</div>
+  <div class="segrow"><span>ลูกเล่นเคลื่อนไหว</span><span class="seg">${[['on','เปิด'],['off','ปิด']].map(([k,l])=>`<button data-fxset="${k}" aria-pressed="${fx===(k==='on')}">${l}</button>`).join('')}</span><span class="small muted">การ์ดลอยขึ้นตอนเปิดหน้า ปุ่มเด้งตอนติ๊ก</span></div></div>`}
 // ===== ตั้งค่าที่แก้ได้ =====
 // ใส่ token ของ Cloudflare Web Analytics (นับจำนวนผู้เข้า ไม่เก็บคุกกี้ ไม่ระบุตัวตน) ถ้าว่างไว้ จะไม่โหลดอะไรเลย
 const CF_BEACON_TOKEN='867dad1285a445069968e6518f0e582c';
-const PRIVACY_UPDATED='9 พ.ย. 2569';
+const PRIVACY_UPDATED='27 พ.ย. 2569';
 if(CF_BEACON_TOKEN&&location.protocol!=='file:'){const sc=document.createElement('script');sc.defer=true;sc.src='https://static.cloudflareinsights.com/beacon.min.js';sc.setAttribute('data-cf-beacon',JSON.stringify({token:CF_BEACON_TOKEN}));document.head.appendChild(sc)}
 
 // ===== 1) กันข้อมูลหาย: เตือนสำรองทุก 30 วัน =====
@@ -798,7 +891,7 @@ function calBox(){return `<div class="calbox"><div><b>📅 เพิ่มแผ
 
 // ===== 4) สถิติต่อเนื่องและเหรียญรางวัล =====
 function streakInfo(){
-  const {date:today}=nowInfo(),days=new Set(S.plan.filter(x=>x.done).map(x=>x.date));
+  const {date:today}=nowInfo(),days=new Set([...((S.arch&&S.arch.days)||[]),...S.plan.filter(x=>x.done).map(x=>x.date)]);
   let cur=0,d=days.has(today)?today:addD(today,-1);while(days.has(d)){cur++;d=addD(d,-1)}
   const all=[...days].sort();let best=0,run=0,prev=null;all.forEach(x=>{run=prev&&addD(prev,1)===x?run+1:1;best=Math.max(best,run);prev=x});
   return {cur,best,today:days.has(today)};
@@ -817,10 +910,10 @@ const BADGES=[
   ['t20','🏅','มือโปรเรื่องงาน','ส่งงานตรงเวลา 20 ชิ้น'],
   ['mock','🎯','ลองสนามจริง','บันทึกคะแนนสอบซ้อมครั้งแรก']];
 function earnedBadges(){
-  const {date:today}=nowInfo(),dn=S.plan.filter(x=>x.done),hrs=dn.reduce((a,x)=>a+(x.e-x.s),0)/60,st=streakInfo();
+  const {date:today}=nowInfo(),dn=S.plan.filter(x=>x.done),A=S.arch||{},hrs=(dn.reduce((a,x)=>a+(x.e-x.s),0)+(A.mins||0))/60,st=streakInfo();
   const w=weekStats(addD(today,-6),today),ontime=(S.tasks||[]).filter(t=>t.status==='sent'&&(t.sentDate||'')<=t.due).length;
-  const ok={first:dn.length>=1,s3:st.best>=3,s7:st.best>=7,s30:st.best>=30,h10:hrs>=10,h50:hrs>=50,h100:hrs>=100,
-    week:w.p>=10&&w.d===w.p,hard:dn.filter(x=>x.rating==='hard').length>=10,t5:ontime>=5,t20:ontime>=20,mock:((S.goal&&S.goal.scores)||[]).length>=1};
+  const ok={first:dn.length>=1||(A.mins||0)>0,s3:st.best>=3,s7:st.best>=7,s30:st.best>=30,h10:hrs>=10,h50:hrs>=50,h100:hrs>=100,
+    week:w.p>=10&&w.d===w.p,hard:dn.filter(x=>x.rating==='hard').length+(A.hard||0)>=10,t5:ontime>=5,t20:ontime>=20,mock:((S.goal&&S.goal.scores)||[]).length>=1};
   return BADGES.filter(b=>ok[b[0]]).map(b=>b[0]);
 }
 function streakTile(){const s=streakInfo(),n=earnedBadges().length;
@@ -868,7 +961,7 @@ document.addEventListener('visibilitychange',()=>{if(fx&&document.visibilityStat
 // ===== 3) นโยบายความเป็นส่วนตัว =====
 function viewPrivacy(){
   return `<div class="section privacy"><h2>นโยบายความเป็นส่วนตัว</h2><p class="small muted" style="margin:0">ปรับปรุงล่าสุด ${PRIVACY_UPDATED}</p>
-  <h3>ข้อมูลอะไรบ้างที่แอปเก็บ</h3><p>วิชา วันสอบ ตารางเรียน แผนอ่าน การติ๊ก งานที่ต้องส่ง คะแนนสอบซ้อม และชื่อเล่นที่ใส่เอง แอปไม่ขอชื่อจริง เบอร์โทร อีเมล หรือที่อยู่</p>
+  <h3>ข้อมูลอะไรบ้างที่แอปเก็บ</h3><p>วิชา วันสอบ ตารางเรียน แผนอ่าน การติ๊ก งานที่ต้องส่ง คะแนนสอบซ้อม เกรดที่กรอกเอง และชื่อเล่นที่ใส่เอง แอปไม่ขอชื่อจริง เบอร์โทร อีเมล หรือที่อยู่</p>
   <h3>ข้อมูลเก็บที่ไหน</h3><p>เก็บในเบราว์เซอร์ของเครื่องนี้เท่านั้น ข้อมูลการเรียนไม่ถูกส่งขึ้นเซิร์ฟเวอร์ของเรา ผู้พัฒนาแอปมองไม่เห็นข้อมูลของคุณ</p>
   <h3>ข้อมูลจะออกจากเครื่องเมื่อไร</h3><ul>
   <li>เมื่อคุณกด <b>ส่งรายงานให้ผู้ปกครอง</b> ข้อมูลสรุป 7 วันจะอยู่ในลิงก์ที่คุณส่งเอง ใครได้ลิงก์ก็เปิดดูได้ จึงควรส่งให้ผู้ปกครองเท่านั้น</li>
@@ -879,7 +972,7 @@ function viewPrivacy(){
   <li>ตัวนับผู้ใช้ของเรา: วันละครั้งตอนเปิดแอป จะส่ง <b>รหัสเครื่องที่สุ่มขึ้น</b> วันที่เริ่มใช้ ระดับชั้น (ประถม/ม.ต้น/ม.ปลาย) ประเภทเครื่อง และว่าติดตั้งเป็นแอปหรือไม่ เพื่อนับจำนวนผู้ใช้แบบรวม <b>ไม่มีชื่อ และไม่มีข้อมูลการเรียน</b></li></ul>
   <p class="small muted" style="margin:0">บริการเหล่านี้อาจเห็นที่อยู่ IP ตามปกติของการใช้อินเทอร์เน็ต แต่ไม่ได้รับข้อมูลแผนอ่านของคุณ</p>
   <h3>สำหรับผู้ใช้ที่อายุต่ำกว่า 20 ปี</h3><p>แอปไม่เก็บข้อมูลส่วนบุคคลไว้บนเซิร์ฟเวอร์ ถ้าอนาคตมีระบบบัญชีหรือเก็บข้อมูลออนไลน์ จะแจ้งและขอความยินยอมจากผู้ปกครองก่อน</p>
-  <h3>ลบข้อมูล</h3><p>ลบได้ทั้งหมดด้วยปุ่ม “ลบข้อมูลทั้งหมด เริ่มใหม่” ท้ายแท็บตารางเรียน หรือลบข้อมูลเว็บไซต์ในการตั้งค่าเบราว์เซอร์</p>
+  <h3>ลบข้อมูล</h3><p>ลบได้ทั้งหมดด้วยปุ่ม “ลบข้อมูลทั้งหมด เริ่มใหม่” ท้ายแท็บตั้งค่า หรือลบข้อมูลเว็บไซต์ในการตั้งค่าเบราว์เซอร์</p>
   <h3>ติดต่อ</h3><p>ปรุงยาเภสัช 3/5 หมู่ 1 ตำบลอิปัน อำเภอพระแสง จังหวัดสุราษฎร์ธานี</p>
   <button class="btn" data-act="privback">← กลับ</button></div>`;
 }
@@ -916,6 +1009,7 @@ function generate(dry){
   const reviewLoad={};
   const addReviews=(x)=>[1,3,7].forEach(k=>{const d=addD(x.date,k);if(S.subjects[x.code]&&d<=S.subjects[x.code].exam)reviewLoad[d]=(reviewLoad[d]||0)+1});
   keep.forEach(x=>{if(x.kind==='learn'&&live(x))addReviews(x)});
+  const gwm={};active().forEach(s=>{gwm[s.c]=gradeW(pastGrade(s))});
   const fresh=[];let end=lastExam();
   if(goalOn()){const ge=[addD(S.goal.examDate,-1),addD(today,42)].sort()[0];if(ge>end)end=ge}
   const quota=goalQuota(),gUsed={};
@@ -951,7 +1045,7 @@ function generate(dry){
         const r=required(s.c),u=used[s.c],rem=r.total-u.learn-u.practice-u.mock;
         if(rem<=0)continue;
         const left=Math.max(.3,(ex-at)/1440);
-        let sc=(s.cr+1)*(6-x.conf)*rem/left;
+        let sc=(s.cr+1)*(6-x.conf)*rem/left*(gwm[s.c]||1);
         if(left<=1.3)sc*=5;
         if(prev===s.c)sc*=.35;
         if(sc>bs){bs=sc;best=s.c}
@@ -982,7 +1076,7 @@ function generate(dry){
   }
   const out=[...keep,...fresh].sort((p,q)=>p.date<q.date?-1:p.date>q.date?1:p.s-q.s);
   if(dry)return out;
-  S.plan=out;save();
+  S.plan=out;S.lastGen=today;save();
 }
 function recallFor(date){
   const {date:today}=nowInfo(),out=[];
@@ -1059,7 +1153,7 @@ function viewTask(){
   const grp=(cls,title,list)=>list.length?`<div class="tgroup ${cls}"><h3>${title}</h3>${list.map(taskCard).join('')}</div>`:'';
   const hrows=hist.map(t=>{const late=t.status==='sent'?dIdx(t.sentDate||t.due)-dIdx(t.due):0;
     return `<button class="hrow" data-tman="${t.id}"><span class="sw" style="background:${tCol(t)}"></span><span class="hn">${esc(t.name)}</span>${t.status==='cancel'?'<span class="small muted">ยกเลิก</span>':late>0?`<span class="small" style="color:var(--exam);font-weight:600">ช้า ${late} วัน</span>`:'<span class="small ok" style="font-weight:600">ตรงเวลา</span>'}</button>`}).join('');
-  return `<div class="section"><div class="thd"><div><h2>งานที่ต้องส่งครู</h2><p class="small muted" style="margin:0">ใส่งานแล้วแอปจะจัดเวลาทำให้ก่อนวันส่งอัตโนมัติ</p></div><button class="btn primary lg" data-act="tnew">+ เพิ่มงาน</button></div>
+  return `<div class="backbar"><button class="btn sm" data-tab="day">‹ กลับหน้าวันนี้</button></div><div class="section"><div class="thd"><div><h2>งานที่ต้องส่งครู</h2><p class="small muted" style="margin:0">ใส่งานแล้วแอปจะจัดเวลาทำให้ก่อนวันส่งอัตโนมัติ</p></div><button class="btn primary lg" data-act="tnew">+ เพิ่มงาน</button></div>
   ${all.length?`<div class="tstats"><div class="tstat od"><span>ค้างส่ง</span><b>${od.length}</b></div><div class="tstat soon"><span>ส่งภายใน 7 วัน</span><b>${soon.length}</b></div><div class="tstat"><span>ส่งแล้ว</span><b>${sent.length}</b></div></div>`:''}
   ${open.length?'':`<div class="empty">${all.length?'ไม่มีงานค้าง เยี่ยมมาก!':'ยังไม่มีงาน ครูสั่งงานเมื่อไร กด “+ เพิ่มงาน” แล้วแอปจะหาเวลาทำให้ก่อนวันส่ง'}</div>`}
   ${grp('od','เลยกำหนดส่ง',od)}${grp('','ใกล้ส่ง (7 วัน)',soon)}${grp('','ถัดไป',later)}
@@ -1079,7 +1173,7 @@ function taskForm(){
     ${p.length>=d.size?`<span class="small muted">${d.due>today?'เสร็จก่อนวันส่ง 1 วัน เผื่อพิมพ์และแก้':'ทำให้เสร็จเร็วที่สุด'}</span>`:start>today&&!p.length?`<span class="small muted">ยังไม่ต้องรีบ แอปจะเริ่มจัดเวลาทำให้ราว ${thDate(start)}</span>`:`<span class="small bad">หาเวลาว่างได้ ${p.length}/${d.size} ช่วง ลองเพิ่มจำนวนช่วงต่อวันในแผนรายวัน</span>`}</div>`;
   }
   return `<div class="tform"><div class="thd"><h2>${edit?'แก้ไขงาน':'เพิ่มงานที่ต้องส่ง'}</h2><button class="btn" data-act="tback">ยกเลิก</button></div>
-  <div class="fl"><b>วิชา</b><div class="opts">${subj}</div>${S.subjList.length?'':'<span class="small muted">ยังไม่มีวิชา เพิ่มวิชาในแท็บสอบในโรงเรียน หรือเลือก “อื่น ๆ”</span>'}</div>
+  <div class="fl"><b>วิชา</b><div class="opts">${subj}</div>${S.subjList.length?'':'<span class="small muted">ยังไม่มีวิชา เพิ่มวิชาในแท็บสอบ/เกรด หรือเลือก “อื่น ๆ”</span>'}</div>
   <label class="fl"><b>ชื่องาน</b><input type="text" data-td="name" value="${esc(d.name)}" placeholder="เช่น ใบงานที่ 3 หรือ รายงานเรื่องเซลล์"></label>
   <label class="fl"><b>ครูผู้สั่ง <span class="muted" style="font-weight:400">(ไม่ใส่ก็ได้)</span></b><input type="text" data-td="teacher" value="${esc(d.teacher)}" placeholder="เช่น ครูสมศรี"><span class="small muted">แอปจำชื่อครูของแต่ละวิชาไว้ ครั้งหน้าไม่ต้องพิมพ์ซ้ำ</span></label>
   <div class="fl"><b>ส่งเมื่อไร</b><div class="opts">${dueChips}</div><label class="small muted dateopt">หรือเลือกวันที่ <input type="date" data-td="due" value="${d.due}"></label>${hint?`<span class="small muted">${hint}</span>`:''}</div>
@@ -1141,9 +1235,346 @@ function taskClick(t){
 let openTN=null,tab='day',sel=nowInfo().date,confirmReset=false,confirmDel=null,pendingImport=null,bkMsg=null,bkCode='',showAdd=false;
 const $=id=>document.getElementById(id);
 
+// ===================== v26: ข้อมูลแยกเทอม + เมนูล่าง 5 ปุ่ม =====================
+// S.live = เทอมที่กำลังเรียน {ay,sem,yr} · yr คือชั้นเรียนนับต่อกัน 4–12 (ป.4–ป.6 = 4–6, ม.1–ม.6 = 7–12)
+// S.terms = เทอมที่เก็บไว้ (วิชา วันสอบ ตารางเรียน สถิติการอ่าน เกรด) เก็บถาวร ไม่ลบเอง
+// ทุกครั้งที่บันทึกเกรดหรือตาราง จะบันทึกลง S.live เสมอ ไม่เดาเทอมจากเดือน
+// S.since (วันที่เริ่มใช้ ตัวนับผู้ใช้ใช้ค่านี้) ไม่ถูกแตะ วันเริ่มเทอมเก็บแยกใน S.termStart
+const GP={'4':4,'3.5':3.5,'3':3,'2.5':2.5,'2':2,'1.5':1.5,'1':1,'0':0};
+const GRADES=['4','3.5','3','2.5','2','1.5','1','0','ร','มส','ผ','มผ'];
+const SEMS={1:'เทอม 1',2:'เทอม 2'};
+const CRS=[0.5,1,1.5,2,2.5,3];
+if(!Array.isArray(S.terms))S.terms=[];
+const clsLabel=g=>{g=+g||0;return g<=6?'ป.'+g:'ม.'+(g-6)};
+const lvOfYr=g=>+g<=6?'primary':+g<=9?'lower':'upper';
+const defYr=lv=>lv==='primary'?6:lv==='lower'?9:12;
+const termName=t=>`${clsLabel(t.yr)} ${SEMS[t.sem]||''}/${t.ay}`;
+const termShort=t=>`${clsLabel(t.yr)} ท.${t.sem}`;
+const termOrder=(a,b)=>a.ay-b.ay||a.sem-b.sem;
+const tid=t=>`${t.ay}-${t.sem}`;
+const f2=v=>v==null||isNaN(v)?'–':(Math.floor(v*100+1e-9)/100).toFixed(2);
+const f1=v=>v==null||isNaN(v)?'–':(Math.round(v*10)/10).toFixed(1);
+const mean=v=>{const o=v.filter(x=>x!=null&&!isNaN(x));return o.length?o.reduce((a,b)=>a+b,0)/o.length:null};
+// ปฏิทิน สพฐ.: เทอม 1 เปิดกลาง พ.ค. ถึง ต.ค. · เทอม 2 พ.ย. ถึง มี.ค. (ใช้แค่ตอนตั้งเทอมครั้งแรก ไม่ใช้ตอนบันทึก)
+function guessTerm(){const d=new Date(),m=d.getMonth()+1,y=d.getFullYear()+543;return m>=5&&m<=10?{ay:y,sem:1}:{ay:m>=11?y:y-1,sem:2}}
+const termAfter=t=>+t.sem===1?{ay:+t.ay,sem:2,yr:+t.yr}:{ay:+t.ay+1,sem:1,yr:Math.min(12,(+t.yr||4)+1)};
+function snap(tag){try{localStorage.setItem(KEY+'-before-'+tag,JSON.stringify(S))}catch(e){}}
+// เทอมที่ถูกบันทึกทับ (บั๊กที่ Sand เคยเจอ: บันทึกวิชาเทอมใหม่ทับเกรดเทอมเก่า) → หาฉบับเดิมจากสำเนาในเครื่อง
+function overwrittenTerms(){
+  const act=new Set(S.subjList.map(x=>x.c)),out=[];if(!act.size)return out;
+  S.terms.forEach(t=>{if(!(t.subjects||[]).some(x=>act.has(x.c)))return;let best=null;
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(KEY+'-before-'))continue;
+      try{const o=JSON.parse(localStorage.getItem(k)),ot=o&&Array.isArray(o.terms)&&o.terms.find(x=>x&&x.id===t.id);
+        if(ot&&Array.isArray(ot.subjects)&&!ot.subjects.some(x=>act.has(x.c))&&ot.subjects.some(x=>GP[x.g]!==undefined)&&(!best||(ot.saved||'')>(best.saved||'')))best=ot}catch(e){}}
+    if(best)out.push({cur:t,old:best})});
+  return out;
+}
+let v26Note='';
+function ensureLive(){
+  if(!Array.isArray(S.terms))S.terms=[];
+  if(S.live&&+S.live.ay&&+S.live.sem&&+S.live.yr)return;
+  snap('v26');
+  const act=new Set(S.subjList.map(x=>x.c)),has=t=>(t.subjects||[]).some(x=>act.has(x.c));
+  overwrittenTerms().forEach(({cur,old})=>{let nx=termAfter(old);while(S.terms.some(x=>x.id===tid(nx)))nx=termAfter(nx);
+    Object.assign(cur,{id:tid(nx),ay:nx.ay,sem:nx.sem,yr:nx.yr});S.terms.push(JSON.parse(JSON.stringify(old)));
+    v26Note=`คืนผลการเรียน ${termName(old)} ที่เคยถูกบันทึกทับให้แล้ว (จากสำเนาในเครื่อง)`});
+  S.terms.sort(termOrder);
+  const t=act.size?(S.terms.find(x=>x.id===S.curTerm&&has(x))||S.terms.slice().reverse().find(has)):null;
+  if(t)S.live={ay:+t.ay,sem:+t.sem,yr:+t.yr||defYr(S.level)};
+  else{const last=S.terms.slice().pop();let g={...guessTerm(),yr:S.gYear||defYr(S.level)};
+    if(last){if(termOrder(g,last)<=0)g=termAfter(last);else g.yr=Math.min(12,(+last.yr||4)+(g.ay-last.ay))}
+    while(S.terms.some(x=>x.id===tid(g)&&!has(x)))g=termAfter(g);
+    S.live={ay:+g.ay,sem:+g.sem,yr:+g.yr};S.liveAsk=true}
+  S.curTerm=tid(S.live);if(!S.termStart)S.termStart=S.since;save();
+}
+const liveId=()=>{ensureLive();return tid(S.live)};
+function allTerms(){const L=liveId(),m=new Map();S.terms.forEach(t=>m.set(t.id,t));if(!m.has(L))m.set(L,{id:L,...S.live,live:true});return [...m.values()].sort(termOrder)}
+function freeNext(){let n=termAfter(S.live);while(S.terms.some(x=>x.id===tid(n)))n=termAfter(n);return n}
+// สถิติการอ่านของแต่ละวิชาในเทอมที่กำลังเรียน (เก็บคู่กับเกรด)
+function subjStats(c){
+  const {date:today}=nowInfo(),x=S.subjects[c],exam=x.exam;
+  const due=S.plan.filter(p=>p.code===c&&p.date<=exam&&(p.done||p.date<today));
+  const dn=due.filter(p=>p.done),mins=dn.reduce((a,p)=>a+(p.e-p.s),0);
+  const cram=dn.filter(p=>{const k=dIdx(exam)-dIdx(p.date);return k>=0&&k<=3}).reduce((a,p)=>a+(p.e-p.s),0);
+  const prac=dn.filter(p=>p.kind==='practice'||p.kind==='mock').length;
+  return {p:due.length,d:dn.length,h:+(mins/60).toFixed(2),cram:mins?+(cram/mins).toFixed(3):null,prac:dn.length?+(prac/dn.length).toFixed(3):null,conf:+x.conf,topics:+x.topics,hard:hardTopics(c).length,exam};
+}
+function termSnapshot(){
+  const {date:today}=nowInfo(),codes=active().map(s=>s.c),dn=S.plan.filter(p=>p.done&&codes.includes(p.code));
+  const le=codes.map(c=>S.subjects[c].exam).sort().pop()||today,from=S.termStart||S.since||today,end=le<today?le:today;
+  return {days:new Set(dn.map(p=>p.date)).size,span:Math.max(1,dIdx(end)-dIdx(from)+1),from,to:end};
+}
+// บันทึกลงเทอมที่กำลังเรียนเสมอ (S.live)
+function saveLiveTerm(grades,extra){
+  const L=S.live,id=tid(L);let t=S.terms.find(x=>x.id===id);
+  const old=t?Object.fromEntries((t.subjects||[]).map(x=>[x.c,x.g])):{};
+  const ex=extra||{excl:new Set(t&&t.ex||[]),rows:t?(t.subjects||[]).filter(x=>!x.st&&!hasS(x.c)):[]};
+  const subs=active().filter(s=>!ex.excl.has(s.c)).map(s=>({c:s.c,th:s.th,sh:s.sh,cr:+s.cr,g:grades[s.c]!==undefined?grades[s.c]:(old[s.c]||''),st:subjStats(s.c)}))
+    .concat(ex.rows.filter(r=>(r.sh||'').trim()).map(r=>({c:r.c,th:r.sh.trim(),sh:r.sh.trim(),cr:Math.max(0,+r.cr||0),g:r.g||''})));
+  const rec={id,ay:+L.ay,sem:+L.sem,yr:+L.yr,lv:S.level,src:'app',saved:nowInfo().date,meta:termSnapshot(),subjects:subs,ex:[...ex.excl].filter(c=>hasS(c)),
+    cls:S.classes.map(k=>({d:k.d,s:k.s,e:k.e,n:clsName(k),col:k.c&&hasS(k.c)?col(k.c):''})),ce:S.settings.classEnd||''};
+  if(t&&!rec.cls.length&&t.cls&&t.cls.length){rec.cls=t.cls;rec.ce=t.ce}
+  if(t&&!subs.length&&(t.subjects||[]).length)rec.subjects=t.subjects;   // ไม่เขียนทับเกรดเดิมด้วยรายการว่าง
+  if(t)Object.assign(t,rec);else S.terms.push(rec);S.terms.sort(termOrder);S.curTerm=id;S.gYear=+L.yr;return id;
+}
+function gpaOf(subs){let pts=0,cr=0;(subs||[]).forEach(x=>{if(GP[x.g]!==undefined&&+x.cr>0){pts+=GP[x.g]*x.cr;cr+=+x.cr}});return {gpa:cr?pts/cr:null,cr,pts}}
+const gpax=()=>gpaOf(S.terms.flatMap(t=>t.subjects||[]));
+// กลุ่มวิชา ใช้จับคู่วิชาเทอมนี้กับวิชาที่เคยเรียน (รองรับชื่อย่อภาษาอังกฤษ)
+const FAM=[[/คณิต|math|calcul/i,'คณิตศาสตร์'],[/ฟิสิกส์|ฟิสิก|physic|\bphy\b/i,'ฟิสิกส์'],[/เคมี|chem/i,'เคมี'],[/ชีว|biolog|\bbio\b/i,'ชีววิทยา'],
+ [/โลก|ดาราศาสตร์|earth|astro/i,'โลกและอวกาศ'],[/วิทยาการคำนวณ|คอมพิวเตอร์|comput|coding|\bcom\b/i,'วิทยาการคำนวณ'],[/วิทย์|วิทยาศาสตร์|science|\bsci\b/i,'วิทยาศาสตร์'],
+ [/อังกฤษ|english|\beng\b/i,'ภาษาอังกฤษ'],[/ไทย|thai/i,'ภาษาไทย'],[/ประวัติ|history|\bhis\b/i,'ประวัติศาสตร์'],[/สังคม|social|\bsoc\b/i,'สังคมศึกษา'],
+ [/จีน|ญี่ปุ่น|ฝรั่งเศส|เยอรมัน|เกาหลี|ภาษาต่างประเทศ|chinese|japanese|french|german|korean/i,'ภาษาต่างประเทศที่ 2'],
+ [/สุขศึกษา|พลศึกษา|พละ|health|\bpe\b/i,'สุขศึกษาและพลศึกษา'],[/ศิลป|ดนตรี|นาฏ|art|music/i,'ศิลปะ'],[/การงาน|อาชีพ|career/i,'การงานอาชีพ']];
+const famOf=x=>{const n=(x.th||'')+' '+(x.sh||'');const f=FAM.find(([r])=>r.test(n));return f?f[1]:null};
+const FAM_BROAD={'ฟิสิกส์':'วิทยาศาสตร์','เคมี':'วิทยาศาสตร์','ชีววิทยา':'วิทยาศาสตร์','โลกและอวกาศ':'วิทยาศาสตร์','วิทยาศาสตร์':'วิทยาศาสตร์','ประวัติศาสตร์':'สังคมศึกษา','สังคมศึกษา':'สังคมศึกษา'};
+const famBroad=x=>{const f=famOf(x);return f?(FAM_BROAD[f]||f):null};
+// เกรดเทอมก่อนของวิชากลุ่มเดียวกัน (ไม่นับเทอมที่กำลังเรียน)
+function pastGrade(s){
+  const L=tid(S.live||{}),past=S.terms.filter(t=>t.id!==L).flatMap(t=>(t.subjects||[]).filter(x=>GP[x.g]!==undefined));if(!past.length)return null;
+  const f=famOf(s);let m=f?past.filter(x=>famOf(x)===f):[];if(!m.length){const b=famBroad(s);m=b?past.filter(x=>famBroad(x)===b):[]}
+  if(!m.length)return null;return {avg:mean(m.map(x=>GP[x.g])),from:m.slice(-2).map(x=>`${x.sh} ได้ ${x.g}`).join(', ')};
+}
+const gradeW=pg=>!pg?1:pg.avg<=1.5?1.6:pg.avg<=2.5?1.3:pg.avg<=3?1.1:1;
+const crW=s=>(Math.max(0,+M(s.c).cr||0)+1)/4;
+const markMissed=()=>{const {date:today,min}=nowInfo();S.plan.forEach(x=>{if(!x.done&&(x.date<today||(x.date===today&&x.e<min)))x.moved=true})};
+
+// ---- ตัวเลือกเทอม (ใช้ร่วมกันในแท็บตารางเรียนและตารางสอบ) ----
+let tPick=null,nForm=null,nMsg='',nLv=true,liveEdit=false,lMsg='',planMsg='',ttMsg='',ttConfirm=false;
+function pickVal(){const L=liveId();if(tPick==='next')return 'next';if(!tPick||!allTerms().some(t=>t.id===tPick))tPick=L;return tPick}
+function termSelHTML(f,pfx){
+  const ays=[...new Set([1,0,-1,-2,-3,-4,-5,-6].map(k=>guessTerm().ay+k).concat(+f.ay))].sort((a,b)=>b-a);
+  return `<label class="small">ชั้น <select data-tf="${pfx}yr">${[4,5,6,7,8,9,10,11,12].map(y=>`<option value="${y}"${+f.yr===y?' selected':''}>${clsLabel(y)}</option>`).join('')}</select></label>
+  <label class="small"><select data-tf="${pfx}sem" aria-label="ภาคเรียน">${[1,2].map(x=>`<option value="${x}"${+f.sem===x?' selected':''}>${SEMS[x]}</option>`).join('')}</select></label>
+  <label class="small">ปีการศึกษา <select data-tf="${pfx}ay">${ays.map(y=>`<option value="${y}"${+f.ay===y?' selected':''}>${y}</option>`).join('')}</select></label>`;
+}
+function termBar(title){
+  const L=liveId(),v=pickVal(),nx=freeNext();
+  return `<div class="section"><h2>${title}</h2><div class="termbar"><select data-tpick aria-label="เลือกเทอม">${allTerms().slice().reverse().map(t=>`<option value="${t.id}"${t.id===v?' selected':''}>${esc(termName(t))}${t.id===L?' · กำลังเรียน':''}</option>`).join('')}<option value="next"${v==='next'?' selected':''}>＋ เทอมถัดไป (${esc(termName(nx))})</option></select>
+  ${v===L?`<button class="btn" data-act="liveedit">${liveEdit?'ปิด':'แก้ชื่อเทอม'}</button>`:''}</div>
+  ${v===L&&liveEdit?`<div class="gcard"><span class="small">เทอมที่กำลังเรียนไม่ใช่ <b>${esc(termName(S.live))}</b>? เลือกให้ถูก ข้อมูลในเทอมนี้ยังอยู่ครบ แค่เปลี่ยนชื่อ</span><div class="gform">${termSelHTML(S.liveF||(S.liveF={...S.live}),'L')}<button class="btn primary sm" data-act="livesave">บันทึกชื่อเทอม</button></div>${lMsg?`<span class="small bad">${esc(lMsg)}</span>`:''}</div>`:''}
+  ${v!==L&&v!=='next'?`<span class="small muted">เทอมที่ผ่านมา ดูย้อนหลังได้อย่างเดียว ข้อมูลเก็บไว้ถาวร · ตอนนี้กำลังเรียน ${esc(termName(S.live))} <button class="btn sm" data-act="picklive">กลับเทอมที่กำลังเรียน</button></span>`:''}</div>`;
+}
+function nextPanel(){
+  const L=S.live;if(!nForm)nForm=freeNext();
+  const hasData=S.subjList.length||S.classes.length,nl=lvOfYr(nForm.yr),chg=S.level&&nl!==S.level;
+  return `<div class="section"><div class="gcard" style="gap:10px"><h3>เพิ่มเทอมถัดไป</h3>
+  <div class="gform">${termSelHTML(nForm,'N')}</div>
+  <span class="small">เทอมที่กำลังเรียนจะเปลี่ยนเป็น <b>${esc(termName(nForm))}</b> แล้วใส่วิชา วันสอบ และตารางเรียนของเทอมใหม่ได้เลย</span>
+  ${hasData?`<span class="small">ข้อมูล <b>${esc(termName(L))}</b> ทั้งวิชา วันสอบ ตารางเรียน สถิติการอ่าน และเกรด <b>เก็บไว้ถาวร</b> เลือกดูย้อนหลังได้จากเมนูเทอม · งานที่ยังไม่ส่ง ตั้งค่า และธีมยังอยู่ครบ</span>`:''}
+  ${chg?`<label class="ckline"><input type="checkbox" data-nlv ${nLv?'checked':''}> เปลี่ยนระดับชั้นเป็น <b>${LEVELS[nl].name}</b> ด้วย</label><span class="small muted">วิชาที่แตะเพิ่มได้และเป้าหมายจะเปลี่ยนตามระดับ เป้าหมายเดิมเก็บไว้กับ ${esc(termName(L))}</span>`:''}
+  ${nMsg?`<span class="small bad">${esc(nMsg)}</span>`:''}
+  <div class="xbtns"><button class="btn primary" data-act="nextgo">เริ่ม ${esc(termName(nForm))}</button><button class="btn" data-act="picklive">ยกเลิก</button></div>
+  ${hasData?'<span class="small muted">แนะนำให้สำรองข้อมูลก่อน (แท็บตั้งค่า) แอปเก็บสำเนาในเครื่องให้อีก 1 ชุดด้วย</span>':''}</div></div>`;
+}
+function startNext(){
+  const N={ay:+nForm.ay,sem:+nForm.sem,yr:+nForm.yr},nid=tid(N),L=S.live;
+  if(S.terms.some(x=>x.id===nid)){nMsg=`มี ${termName(N)} ในรายการแล้ว เลือกจากเมนูเทอมเพื่อดู หรือเลือกเทอมอื่น`;return false}
+  if(termOrder(N,L)<=0){nMsg=`ต้องเป็นเทอมหลังจาก ${termName(L)}`;return false}
+  snap('newterm');
+  const {date:today}=nowInfo();
+  if(S.subjList.length||S.classes.length){saveLiveTerm({});
+    const rec=S.terms.find(x=>x.id===tid(L));
+    if(rec)rec.tk=(S.tasks||[]).filter(x=>x.status!=='open').map(x=>({name:x.name,sub:tSubName(x),due:x.due,st:x.status,sent:x.sentDate||''}))}
+  // เก็บสถิติสะสมไว้ ให้ไฟต่อเนื่องและเหรียญรางวัลไม่หายตอนขึ้นเทอมใหม่
+  const dn=S.plan.filter(x=>x.done),A=S.arch||{days:[],mins:0,hard:0};
+  S.arch={days:[...new Set([...(A.days||[]),...dn.map(x=>x.date)])].sort().slice(-400),mins:(A.mins||0)+dn.reduce((a,x)=>a+(x.e-x.s),0),hard:(A.hard||0)+dn.filter(x=>x.rating==='hard').length};
+  const nl=lvOfYr(N.yr);
+  if(S.level&&nl!==S.level&&nLv){const rec=S.terms.find(x=>x.id===tid(L));if(rec&&S.goal)rec.goal=S.goal;S.level=nl;S.goal=newGoal(nl)}
+  S.subjList=[];S.subjects={};S.plan=[];S.recall={};S.classes=[];S.exceptions=[];S.dayCap={};S.settings.classEnd='';
+  S.tasks=(S.tasks||[]).filter(x=>x.status==='open');S.tasks.forEach(x=>{x.c=null});S.sample=false;S.setupDone=false;S.termStart=today;S.liveAsk=false;
+  S.live=N;S.curTerm=nid;S.gYear=N.yr;delete S.liveF;
+  nForm=null;nMsg='';nLv=true;tPick=nid;gSel=null;gInit=null;
+  ttMsg=`เริ่ม ${termName(N)} แล้ว ใส่คาบเรียนแต่ละวันได้เลย ส่วนวิชาและวันสอบใส่ที่แท็บสอบ/เกรด`;
+  generate();return true;
+}
+function liveRename(){
+  const f=S.liveF||S.live,N={ay:+f.ay,sem:+f.sem,yr:+f.yr},oid=liveId(),nid=tid(N);
+  if(nid!==oid&&S.terms.some(x=>x.id===nid)){lMsg=`มี ${termName(N)} ในรายการเทอมแล้ว เลือกชื่ออื่น`;return}
+  snap('rename');const rec=S.terms.find(x=>x.id===oid);if(rec)Object.assign(rec,{id:nid,ay:N.ay,sem:N.sem,yr:N.yr});
+  S.live=N;S.curTerm=nid;S.gYear=N.yr;S.liveAsk=false;delete S.liveF;liveEdit=false;lMsg='';tPick=nid;if(gSel===oid)gSel=nid;gInit=null;S.terms.sort(termOrder);save();
+}
+function ttHTML(cls){
+  const days=[1,2,3,4,5,6,0].map(d=>{const ks=cls.filter(k=>k.d===d).sort((p,q)=>toMin(p.s)-toMin(q.s));if(!ks.length)return '';
+    return `<div class="ttday d${d}"><b>${DWL[d]}</b><div class="tk">${ks.map(k=>`<span>${k.col?`<i class="sw" style="background:${k.col}"></i>`:''}${esc(k.n)} <em>${k.s}–${k.e}</em></span>`).join('')}</div></div>`}).join('');
+  return days?`<div class="tt">${days}</div>`:'<div class="empty">เทอมนี้ไม่มีคาบเรียนที่บันทึกไว้</div>';
+}
+
+// ---- แท็บตารางเรียน ----
+function viewCls(){
+  const v=pickVal(),L=liveId();let h=termBar('ตารางเรียน');
+  if(ttMsg)h+=`<div class="banner info"><span class="small" style="font-weight:600">${esc(ttMsg)}</span></div>`;
+  if(v==='next')return h+nextPanel();
+  if(v!==L){const t=S.terms.find(x=>x.id===v);if(!t)return h;
+    return h+`<div class="section">${t.cls&&t.cls.length?ttHTML(t.cls):'<div class="empty">เทอมนี้ไม่ได้เก็บตารางเรียนไว้</div>'}${t.ce?`<span class="small muted">มีคาบเรียนถึง ${thDate(t.ce)}</span>`:''}
+    ${t.cls&&t.cls.length?(ttConfirm?`<div class="banner"><span class="small">ตารางเรียนของ ${esc(termName(S.live))} จะถูกแทนด้วยตารางของ ${esc(termName(t))} แอปเก็บสำเนาก่อนเปลี่ยนไว้ให้</span><span class="xbtns"><button class="btn primary" data-act="ttusego">ใช้ตารางนี้</button><button class="btn" data-act="ttuseno">ยกเลิก</button></span></div>`
+      :`<div class="xbtns"><button class="btn" data-act="ttuse">คัดลอกตารางนี้ไปใช้ ${esc(termName(S.live))}</button></div>`):''}</div>`}
+  const {date:today}=nowInfo(),order=[1,2,3,4,5,6,0];
+  const krow=k=>`<div class="krow"><select data-k="${k.id}" data-kf="d" aria-label="วัน">${order.map(d=>`<option value="${d}" ${k.d===d?'selected':''}>${DWL[d]}</option>`).join('')}</select>
+    <span class="ktime"><input type="time" data-k="${k.id}" data-kf="s" value="${k.s}" aria-label="เริ่ม"><span>–</span><input type="time" data-k="${k.id}" data-kf="e" value="${k.e}" aria-label="จบ"></span>
+    <select class="grow" data-k="${k.id}" data-kf="c" aria-label="วิชา">${subjOpts(k.c)}</select>${k.c?'':`<input class="grow" data-k="${k.id}" data-kf="label" value="${esc(k.label||'')}" placeholder="ชื่อคาบ/กิจกรรม">`}
+    <button class="btn sm" data-delk="${k.id}">ลบ</button></div>`;
+  const week=order.map(d=>{const ks=S.classes.filter(k=>k.d===d).sort((p,q)=>toMin(p.s)-toMin(q.s));
+    const mins=ks.reduce((a,k)=>a+Math.max(0,toMin(k.e)-toMin(k.s)),0),last=ks.length?ks.slice().sort((p,q)=>toMin(p.e)-toMin(q.e)).pop().e:'';
+    return `<div class="dayblk d${d}"><div class="dayhead dh"><span class="dbadge" aria-hidden="true">${DW[d].replace('.','')}</span><span class="dname">${DWL[d]}</span><span class="dsum">${ks.length?`${ks.length} คาบ · ${+(mins/60).toFixed(1)} ชม.`:'ว่าง'}</span></div>${ks.map(krow).join('')}<button class="btn sm kadd" data-addk="${d}">+ เพิ่มคาบวัน${DWL[d]}${last?` (ต่อจาก ${last})`:''}</button></div>`}).join('');
+  const exs=S.exceptions.filter(x=>x.date>=today).sort((p,q)=>p.date<q.date?-1:1).map(x=>{const ref=x.type==='cancel'?S.classes.find(k=>k.id===x.ref):null;
+    return `<div class="krow"><span class="mono small" style="min-width:96px">${thDate(x.date)}</span><span class="grow">${x.type==='cancel'?`งดคาบ ${ref?clsName(ref)+' '+ref.s:''}`:`เพิ่ม ${clsName(x)} ${x.s}–${x.e}`}</span><button class="btn sm" data-delex="${x.id}">ยกเลิก</button></div>`}).join('');
+  return h+`<div class="section"><p class="small muted" style="margin:0">แก้วัน เวลา หรือวิชาได้เลย แผนอ่านจะจัดใหม่ทันที แอปเว้นเวลาก่อนและหลังคาบ 15 นาทีไว้เดินทาง · งดคาบหรือเรียนชดเชยเฉพาะวัน ทำที่หน้าวันนี้ของวันนั้น</p>
+  <div class="weekblk">${week}</div>
+  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="schoolweek">ใส่เวลาโรงเรียน จ.–ศ. 08:00–16:00</button></div>
+  <div class="settings"><label for="st-classEnd">มีคาบเรียนถึงวันที่ (ว่างไว้ = ทุกสัปดาห์)<input id="st-classEnd" type="date" data-s="classEnd" value="${S.settings.classEnd||''}"></label></div></div>
+  ${exs?`<div class="section"><h2>เปลี่ยนเฉพาะวัน</h2><div class="klist">${exs}</div></div>`:''}`;
+}
+
+// ---- แท็บตารางสอบ/เกรด ----
+function goalCard(){
+  if(!S.level)return '';const L=LV(),on=goalOn(),{date:today}=nowInfo(),n=on?dIdx(S.goal.examDate)-dIdx(today):null;
+  return `<div class="section" id="goalsec"><div class="goalcard"><div><b>เป้าหมาย: ${esc(L.goalTab)}</b><span class="small muted">${on?`${S.goal.title?esc(S.goal.title)+' · ':''}สอบ ${thDate(S.goal.examDate)}${n>=0?` · อีก ${n} วัน`:''} · ${S.goal.subjects.length} วิชา`:esc(L.goalTitle)+' · ยังไม่ได้ตั้ง'}</span></div><button class="btn ${on?'':'primary'}" data-go="goal">${on?'เปิด ›':'ตั้งเป้าหมาย'}</button></div></div>`;
+}
+function viewExam(){
+  const v=pickVal(),L=liveId();let h=`<div id="examsec"></div>`+termBar('ตารางสอบ');
+  if(v==='next')h+=nextPanel();
+  else if(v===L)h+=viewSubj();
+  else{const t=S.terms.find(x=>x.id===v);
+    if(t){const rows=(t.subjects||[]).slice().sort((a,b)=>((a.st&&a.st.exam)||'~')<((b.st&&b.st.exam)||'~')?-1:1).map(x=>`<tr><td>${esc(x.sh)}</td><td class="n">${x.cr}</td><td class="n">${x.st&&x.st.exam?thDate(x.st.exam)+' '+(pd(x.st.exam).getFullYear()+543):'–'}</td></tr>`).join('');
+      h+=`<div class="section">${rows?`<div class="tablebox"><table class="gtbl"><thead><tr><th>วิชา</th><th class="n">หน่วยกิต</th><th class="n">วันสอบ</th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">เทอมนี้ไม่มีวิชาที่บันทึกไว้</div>'}<span class="small muted">${t.src==='app'?'วันสอบที่ใช้วางแผนในเทอมนั้น':'เทอมนี้กรอกเกรดเอง จึงไม่มีวันสอบ'}</span></div>`}}
+  return h+goalCard()+gradeSection();
+}
+let gSel=null,gInit=null,gCur={},gExcl=new Set(),gExtra=[],gEdit=null,gEditRows=null,gDelAsk=false,gManual=null,gMsg='';
+const gRow=()=>({c:'x'+uid().slice(1),th:'',sh:'',cr:1,g:''});
+const crOpts=v=>[...new Set([...CRS,+v||0])].filter(x=>x>0).sort((a,b)=>a-b).map(x=>`<option value="${x}"${+v===x?' selected':''}>${x}</option>`).join('');
+const grOpts=(v,blankTxt)=>`<option value="">${blankTxt}</option>${GRADES.map(x=>`<option${x===v?' selected':''}>${x}</option>`).join('')}`;
+const ggrade=g=>`<span class="ggrade ${GP[g]===undefined?'na':GP[g]<=2.5?'lo':''}">${esc(g||'–')}</span>`;
+function gradeSection(){
+  const L=liveId(),G=gpax(),terms=S.terms.slice().sort(termOrder),liveRec=S.terms.find(x=>x.id===L),hasSubj=active().length>0;
+  const ids=allTerms().map(t=>t.id).filter(id=>id!==L||hasSubj||liveRec);
+  if(!gSel||!ids.includes(gSel))gSel=hasSubj?L:(ids.length?ids[ids.length-1]:null);
+  if(gInit!==L){gInit=L;gCur=liveRec?Object.fromEntries(liveRec.subjects.map(x=>[x.c,x.g])):{};gExcl=new Set(liveRec&&liveRec.ex||[]);
+    gExtra=liveRec?liveRec.subjects.filter(x=>!x.st&&!hasS(x.c)).map(x=>({c:x.c,th:x.th,sh:x.sh,cr:x.cr,g:x.g})):[]}
+  const inp='font:inherit;font-size:.9rem;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)';
+  let h=`<div class="section gradesec" id="gradesec"><h2>🎓 บันทึกเกรด</h2>
+  ${v26Note?`<div class="msg">${esc(v26Note)}</div>`:''}${lostBanner()}
+  <div class="dash"><div class="tile"><span class="lab">GPAX สะสม</span><span class="big">${f2(G.gpa)}</span><span class="sub">${+G.cr.toFixed(1)} หน่วยกิตที่คิดเกรด · ${terms.length} เทอม</span></div>
+  <div class="tile"><span class="lab">เป้า GPA</span><span class="big"><input type="number" step="0.05" min="1" max="4" data-gtarget value="${S.gpaTarget||3.5}" aria-label="เป้า GPA" class="gtarget"></span><span class="sub">${G.gpa!=null?(G.gpa>=(S.gpaTarget||3.5)?'ถึงเป้าแล้ว รักษาไว้':`ห่างเป้า ${f2((S.gpaTarget||3.5)-G.gpa)}`):'ใส่เกรดแล้วแอปจะเทียบให้'}</span></div></div>
+  ${terms.filter(t=>gpaOf(t.subjects).gpa!=null).length?`<div class="gcard"><b class="small">GPA แต่ละเทอม</b>${terms.map(t=>{const v=gpaOf(t.subjects).gpa;return v==null?'':`<div class="gbar"><span>${esc(termShort(t))}</span><span class="pt"><i style="width:${v/4*100}%"></i>${S.gpaTarget||3.5?`<b style="left:${(S.gpaTarget||3.5)/4*100}%"></b>`:''}</span><span class="mono">${f2(v)}</span></div>`}).join('')}<span class="small muted">เส้นขีดคือเป้า GPA</span></div>`:''}
+  ${gMsg?`<span class="small" style="color:var(--accent);font-weight:600">${esc(gMsg)}</span>`:''}
+  ${ids.length?`<div class="gpick"><label class="small" for="gpick">เกรดของเทอม</label><select id="gpick" data-gpick>${ids.slice().reverse().map(id=>{const t=S.terms.find(x=>x.id===id)||{...S.live};const g=t.subjects?gpaOf(t.subjects).gpa:null;return `<option value="${id}"${id===gSel?' selected':''}>${esc(termName(t))}${id===L?' · กำลังเรียน':''}${g!=null?' · GPA '+f2(g):''}</option>`}).join('')}</select></div>`:'<div class="empty">ยังไม่มีเกรดที่บันทึกไว้ ใส่เกรดเทอมที่เรียนก่อนใช้แอปได้ที่ “เพิ่มเทอม (กรอกเอง)” ด้านล่าง</div>'}`;
+  if(gSel===L&&hasSubj){
+    h+=`<div class="tablebox"><table class="gtbl"><thead><tr><th>วิชา</th><th class="n">หน่วยกิต</th><th class="n">อ่านไป</th><th>เกรด</th><th></th></tr></thead><tbody>
+    ${active().map(s=>{const st=subjStats(s.c),ex=gExcl.has(s.c);return `<tr${ex?' style="opacity:.5"':''}><td><span class="sw" style="background:${col(s.c)}"></span> ${ex?`<s>${esc(s.sh)}</s>`:esc(s.sh)}</td><td class="n">${s.cr}</td><td class="n">${f1(st.h)} ชม.</td><td>${ex?'<span class="small muted">ไม่นับ</span>':`<select data-gsel="${esc(s.c)}" aria-label="เกรด ${esc(s.sh)}">${grOpts(gCur[s.c]||'','ยังไม่ออก')}</select>`}</td><td>${ex?`<button class="btn sm" data-gincl="${esc(s.c)}">คืน</button>`:`<button class="btn sm" data-gexcl="${esc(s.c)}" aria-label="ไม่นับวิชา ${esc(s.sh)} ในเกรดเทอมนี้">×</button>`}</td></tr>`}).join('')}
+    ${gExtra.map((r,i)=>`<tr><td><input data-gx="${i}:sh" value="${esc(r.sh)}" placeholder="ชื่อวิชา" style="width:100%;min-width:110px;${inp}"></td><td class="n"><select data-gx="${i}:cr" aria-label="หน่วยกิต">${crOpts(r.cr)}</select></td><td class="n small muted">–</td><td><select data-gx="${i}:g" aria-label="เกรด">${grOpts(r.g,'ยังไม่ออก')}</select></td><td><button class="btn sm" data-gxdel="${i}" aria-label="ลบวิชานี้">×</button></td></tr>`).join('')}</tbody></table></div>
+    <div class="xbtns"><button class="btn sm" data-act="gxadd">+ เพิ่มวิชาที่ไม่ได้อยู่ในแผนอ่าน</button><button class="btn primary" data-act="gsave">บันทึกเกรด ${esc(termName(S.live))}</button></div>
+    <span class="small muted">เกรดออกไม่พร้อมกัน ใส่ทีละวิชาแล้วกดบันทึกได้หลายครั้ง · × = ไม่นับวิชานั้นในเกรด (แผนอ่านไม่เปลี่ยน)</span>`;
+  }else if(gSel){const t=S.terms.find(x=>x.id===gSel);if(t)h+=termDetail(t)}
+  if(!gManual){const g=guessTerm(),p=g.sem===1?{ay:g.ay-1,sem:2}:{ay:g.ay,sem:1};gManual={f:{...p,yr:p.ay===+S.live.ay?+S.live.yr:Math.max(4,(+S.live.yr||12)-1)},rows:Array.from({length:6},()=>({n:'',cr:1,g:''}))}}
+  h+=`<details${gManual.open?' open':''} data-gmanual class="addbox"><summary>＋ เพิ่มเทอม (กรอกเอง) เช่น เทอมที่เรียนก่อนใช้แอป</summary>
+  <div style="display:flex;flex-direction:column;gap:8px;margin-top:8px"><div class="gform">${termSelHTML(gManual.f,'m')}</div>
+  ${gManual.rows.map((r,i)=>`<div class="gform"><input class="gname" data-gm="${i}:n" value="${esc(r.n)}" placeholder="ชื่อวิชา" aria-label="ชื่อวิชา"><select data-gm="${i}:cr" aria-label="หน่วยกิต">${crOpts(r.cr)}</select><select data-gm="${i}:g" aria-label="เกรด">${grOpts(r.g,'เกรด')}</select></div>`).join('')}
+  <div class="xbtns"><button class="btn sm" data-act="gmrow">+ เพิ่มแถว</button><button class="btn primary" data-act="gmsave">บันทึกเทอมนี้</button></div></div></details>
+  <p class="small muted" style="margin:0">คิดเกรด 4, 3.5, 3, 2.5, 2, 1.5, 1, 0 ถ่วงด้วยหน่วยกิต (ร มส ผ มผ ไม่นำมาคิด) ทศนิยม 2 ตำแหน่งแบบตัดทิ้ง ถ้าต่างจาก ปพ. ของโรงเรียน ให้ยึดของโรงเรียน · การบันทึกเกรดไม่ไปแตะตารางเรียนหรือแผนอ่าน</p></div>`;
+  return h;
+}
+function termDetail(t){
+  const inp='font:inherit;font-size:.9rem;padding:5px 6px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--fg)',ed=gEdit===t.id&&gEditRows,app=t.src==='app';
+  return `<div style="display:flex;flex-direction:column;gap:8px"><div class="tablebox"><table class="gtbl"><thead><tr><th>วิชา</th><th class="n">หน่วยกิต</th><th>เกรด</th>${app&&!ed?'<th class="n">อ่านไป</th><th class="n">ทำตามแผน</th>':''}</tr></thead><tbody>
+  ${ed?gEditRows.map((x,i)=>`<tr><td><input data-ge="${i}:sh" value="${esc(x.sh)}" placeholder="ชื่อวิชา" style="width:100%;min-width:110px;${inp}"></td><td class="n"><select data-ge="${i}:cr" aria-label="หน่วยกิต">${crOpts(x.cr)}</select></td><td><select data-ge="${i}:g" aria-label="เกรด">${grOpts(x.g,'ยังไม่ออก')}</select> <button class="btn sm" data-gedel="${i}" aria-label="ลบวิชานี้">×</button></td></tr>`).join('')
+  :(t.subjects||[]).map(x=>`<tr><td>${esc(x.sh)}</td><td class="n">${x.cr}</td><td>${ggrade(x.g)}</td>${app?(x.st?`<td class="n">${f1(x.st.h)} ชม.</td><td class="n">${x.st.p?Math.round(x.st.d/x.st.p*100)+'%':'–'}</td>`:'<td class="n small muted" colspan="2">–</td>'):''}</tr>`).join('')}</tbody></table></div>
+  <div class="xbtns">${ed?`<button class="btn sm" data-act="geadd">+ เพิ่มวิชา</button><button class="btn primary" data-act="geditdone">บันทึกการแก้ไข</button><button class="btn sm" data-act="geditno">ยกเลิก</button>`:`<button class="btn sm" data-act="gedit">แก้ไข / เพิ่ม / ลบวิชา</button>`}<button class="btn sm" data-act="gtermdel">${gDelAsk?'กดอีกครั้งเพื่อลบเทอมนี้':'ลบเทอมนี้'}</button></div>
+  ${t.meta?`<span class="small muted">ได้อ่านหนังสือ ${t.meta.days} วัน จาก ${t.meta.span} วันของเทอม</span>`:''}</div>`;
+}
+// ---- กู้ผลการเรียนที่หายไป จากสำเนาที่แอปเก็บไว้ในเครื่อง ----
+let lostMemo=null;
+function lostTerms(){
+  const sig=S.terms.map(t=>t.id).join('|');if(lostMemo&&lostMemo.sig===sig)return lostMemo.list;
+  const have=new Set(S.terms.map(t=>t.id)),out=new Map();
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(!k||!k.startsWith(KEY+'-before-'))continue;
+    try{const o=JSON.parse(localStorage.getItem(k));(o&&Array.isArray(o.terms)?o.terms:[]).forEach(t=>{if(t&&t.id&&!have.has(t.id)&&(t.subjects||[]).length){const p=out.get(t.id);if(!p||(t.saved||'')>(p.saved||''))out.set(t.id,t)}})}catch(e){}}
+  const list=[...out.values()].sort(termOrder);lostMemo={sig,list};return list;
+}
+function lostBanner(){const L=lostTerms();if(!L.length)return '';
+  return `<div class="banner"><span class="small"><b>พบผลการเรียนที่หายไป ${L.length} เทอม</b> แอปเก็บสำเนาไว้ในเครื่องนี้: ${L.map(t=>`${esc(termName(t))} (GPA ${f2(gpaOf(t.subjects).gpa)})`).join(', ')}</span><span class="xbtns"><button class="btn primary" data-act="restoreterms">กู้คืนผลการเรียน</button></span></div>`}
+
+// ---- วันนี้: งานที่ต้องส่ง 3 ชิ้นแรก ----
+function todayTasks(){
+  const today=nowInfo().date,all=S.tasks||[],open=all.filter(t=>t.status==='open').sort((a,b)=>a.due<b.due?-1:a.due>b.due?1:(a.dueT||'')<(b.dueT||'')?-1:1);
+  const od=open.filter(t=>t.due<today).length;
+  return `<div class="section ttask"><div class="thd"><h2>งานที่ต้องส่ง ${od?`<span class="odpill">${od} ค้าง</span>`:''}</h2><button class="btn primary" data-act="tnew">+ เพิ่มงาน</button></div>
+  ${open.length?open.slice(0,3).map(taskCard).join(''):`<div class="empty">${all.length?'ไม่มีงานค้าง เยี่ยมมาก!':'ครูสั่งงานเมื่อไร กด “+ เพิ่มงาน” แอปจะหาเวลาทำให้ก่อนวันส่ง'}</div>`}
+  ${all.length?`<div><button class="btn sm" data-tab="task">ดูงานทั้งหมด${open.length>3?` (${open.length} ชิ้น)`:''} และประวัติการส่ง ›</button></div>`:''}</div>`;
+}
+// ---- ตารางอ่าน: ปุ่มปรับแผนเอง ----
+function replanCard(){
+  const lg=S.lastGen;
+  return `<div class="section"><div class="gcard rpc"><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><div style="flex:1;min-width:170px"><b>แผนนี้คำนวณจาก</b><div class="small muted">เกรดเทอมก่อน · ตารางเรียน · หน่วยกิต · ตารางสอบ</div></div><button class="btn primary lg" data-act="replanbtn">↻ ปรับแผนการอ่านใหม่</button></div>
+  ${planMsg?`<span class="small" style="color:var(--accent);font-weight:600">${esc(planMsg)}</span>`:''}
+  <div class="rpn">ปรับให้อัตโนมัติทุกสัปดาห์${lg?` · ล่าสุด ${thDate(lg)}`:''} · ช่วงที่ติ๊กว่าอ่านแล้วหรือตั้งเองจะไม่ถูกเปลี่ยน · ช่วงที่พลาดไปจะยกไปวันถัดไป</div></div></div>`;
+}
+
+function v26Click(t){
+  const a=t.dataset.act,D=t.dataset;
+  if(D.pal){lsSet('sea2uni-mode',themeState().m);lsSet('sea2uni-theme',D.pal);applyTheme();render();return true}
+  if(D.mode){lsSet('sea2uni-mode',D.mode);applyTheme();render();return true}
+  if(D.fxset){lsSet('sea2uni-fx',D.fxset);applyTheme();render();return true}
+  if(a==='replanbtn'){markMissed();generate();const n=nowInfo();planMsg=`✓ ปรับแผนใหม่แล้ว (${hm(n.min)} น.) จากเกรดเทอมก่อน ตารางเรียน หน่วยกิต และตารางสอบล่าสุด`;render();return true}
+  if(a==='liveedit'){liveEdit=!liveEdit;lMsg='';S.liveF={...S.live};render();return true}
+  if(a==='livesave'){liveRename();render();return true}
+  if(a==='liveok'){S.liveAsk=false;save();render();return true}
+  if(a==='livefix'){tab='cls';tPick=liveId();liveEdit=true;S.liveF={...S.live};render();window.scrollTo(0,0);return true}
+  if(a==='picklive'){tPick=liveId();nForm=null;nMsg='';render();return true}
+  if(a==='nextgo'){if(startNext()){render();window.scrollTo(0,0)}else render();return true}
+  if(a==='ttuse'){ttConfirm=true;render();return true}
+  if(a==='ttuseno'){ttConfirm=false;render();return true}
+  if(a==='ttusego'){const tm=S.terms.find(x=>x.id===tPick);if(!tm)return true;snap('import');
+    const byName=Object.fromEntries(S.subjList.map(x=>[x.sh,x.c]));
+    S.classes=tm.cls.map(k=>({id:uid(),d:k.d,s:k.s,e:k.e,c:byName[k.n]||'',...(byName[k.n]?{}:{label:k.n})}));S.exceptions=S.exceptions.filter(x=>x.type!=='cancel');
+    ttConfirm=false;tPick=liveId();ttMsg=`ใช้ตารางของ ${termName(tm)} แล้ว ${S.classes.length} คาบ ตรวจวันเวลาอีกครั้งได้ด้านล่าง`;generate();render();return true}
+  if(a==='gsave'){document.querySelectorAll('[data-gsel]').forEach(el=>{gCur[el.dataset.gsel]=el.value});saveLiveTerm(gCur,{excl:gExcl,rows:gExtra});gInit=null;gSel=liveId();gMsg=`บันทึกเกรด ${termName(S.live)} แล้ว`;save();render();return true}
+  if(a==='gxadd'){gExtra.push(gRow());render();return true}
+  if(D.gxdel!==undefined){gExtra.splice(+D.gxdel,1);render();return true}
+  if(D.gexcl){gExcl.add(D.gexcl);render();return true}
+  if(D.gincl){gExcl.delete(D.gincl);render();return true}
+  if(a==='gedit'){gEdit=gSel;const tm=S.terms.find(x=>x.id===gSel);gEditRows=tm?tm.subjects.map(x=>({...x})):null;render();return true}
+  if(a==='geditno'){gEdit=null;gEditRows=null;render();return true}
+  if(a==='geadd'){gEditRows.push(gRow());render();return true}
+  if(D.gedel!==undefined){gEditRows.splice(+D.gedel,1);render();return true}
+  if(a==='geditdone'){const tm=S.terms.find(x=>x.id===gEdit);if(tm&&gEditRows){const rows=gEditRows.filter(x=>(x.sh||'').trim());if(!rows.length){gMsg='ต้องมีอย่างน้อย 1 วิชา ถ้าจะลบทั้งเทอมให้กด “ลบเทอมนี้”';render();return true}
+    snap('grade');tm.subjects=rows.map(x=>({...x,sh:x.sh.trim(),th:x.st?x.th:x.sh.trim(),cr:Math.max(0,+x.cr||0)}));tm.saved=nowInfo().date;if(tm.id===gInit)gInit=null}
+    gEdit=null;gEditRows=null;gMsg='บันทึกการแก้ไขแล้ว';save();render();return true}
+  if(a==='gtermdel'){if(!gDelAsk){gDelAsk=true;render();return true}snap('termdel');S.terms=S.terms.filter(x=>x.id!==gSel);lostMemo=null;gSel=null;gDelAsk=false;gInit=null;gMsg='ลบเทอมแล้ว (กู้คืนได้จากแถบ “พบผลการเรียนที่หายไป”)';save();render();return true}
+  if(a==='gmrow'){gManual.open=true;gManual.rows.push({n:'',cr:1,g:''});render();return true}
+  if(a==='gmsave'){const rows=gManual.rows.filter(r=>r.n.trim()&&r.g);if(!rows.length){gMsg='กรอกชื่อวิชาและเกรดอย่างน้อย 1 วิชา';render();return true}
+    const f=gManual.f,id=tid(f),ex=S.terms.find(x=>x.id===id);
+    if(id===liveId()){gMsg=`${termName(f)} คือเทอมที่กำลังเรียน ใส่เกรดในตารางด้านบนแทน`;render();return true}
+    if(ex&&ex.src==='app'){gMsg=`${termName(ex)} มีข้อมูลจากแอปอยู่แล้ว เลือกเทอมนั้นในเมนูเกรดแล้วกด “แก้ไข”`;render();return true}
+    if(ex)snap('grade');
+    const rec={id,ay:+f.ay,sem:+f.sem,yr:+f.yr,lv:lvOfYr(f.yr),src:'manual',saved:nowInfo().date,subjects:rows.map((r,i)=>({c:'m'+uid().slice(1)+i,th:r.n.trim(),sh:r.n.trim(),cr:+r.cr||1,g:r.g}))};
+    if(ex)Object.assign(ex,rec);else S.terms.push(rec);S.terms.sort(termOrder);gSel=id;gManual=null;gMsg=`บันทึก ${termName(rec)} แล้ว ตารางอ่านจะใช้เกรดนี้ตอนกด “ปรับแผนการอ่านใหม่” หรือตอนแอปปรับเองต้นสัปดาห์`;save();render();return true}
+  if(a==='restoreterms'){const L=lostTerms();L.forEach(x=>S.terms.push(x));S.terms.sort(termOrder);lostMemo=null;gInit=null;gMsg=`กู้คืนผลการเรียน ${L.length} เทอมแล้ว: ${L.map(termName).join(', ')}`;save();tab='exam';render();setTimeout(()=>{const e=$('gradesec');if(e)e.scrollIntoView({block:'start'})},30);return true}
+  return false;
+}
+document.addEventListener('change',e=>{const t=e.target;if(!t.matches)return;
+  const stop=()=>e.stopImmediatePropagation();
+  if(t.matches('[data-tpick]')){stop();tPick=t.value;ttConfirm=false;ttMsg='';liveEdit=false;if(t.value==='next'){nForm=freeNext();nMsg=''}render();return}
+  if(t.dataset.tf){stop();const k=t.dataset.tf,p=k[0],f=k.slice(1),v=+t.value;
+    if(p==='N'){nForm[f]=v;nMsg='';nLv=true}else if(p==='L'){S.liveF[f]=v;lMsg=''}else if(p==='m'){gManual.f[f]=v;gManual.open=true}render();return}
+  if(t.matches('[data-nlv]')){stop();nLv=t.checked;return}
+  if(t.matches('[data-gpick]')){stop();gSel=t.value;gEdit=null;gDelAsk=false;render();return}
+  if(t.dataset.gsel){stop();gCur[t.dataset.gsel]=t.value;return}
+  if(t.dataset.gx){stop();const [i,k]=t.dataset.gx.split(':');if(gExtra[+i])gExtra[+i][k]=k==='cr'?+t.value:t.value;return}
+  if(t.dataset.ge){stop();const [i,k]=t.dataset.ge.split(':');if(gEditRows&&gEditRows[+i])gEditRows[+i][k]=k==='cr'?+t.value:t.value;return}
+  if(t.dataset.gm){stop();const [i,k]=t.dataset.gm.split(':');gManual.rows[+i][k]=k==='cr'?+t.value:t.value;gManual.open=true;return}
+  if(t.matches('[data-gtarget]')){stop();const v=+t.value;if(v>=1&&v<=4){S.gpaTarget=v;save();render()}return}
+  if(t.dataset.m==='cr'){stop();const m=S.subjList.find(x=>x.c===t.dataset.c);if(m){m.cr=+t.value||1;generate();render()}return}
+},true);
+document.addEventListener('input',e=>{const t=e.target;
+  if(t.dataset&&t.dataset.gx){const [i,k]=t.dataset.gx.split(':');if(gExtra[+i]&&k==='sh')gExtra[+i].sh=t.value;return}
+  if(t.dataset&&t.dataset.ge){const [i,k]=t.dataset.ge.split(':');if(gEditRows&&gEditRows[+i]&&k==='sh')gEditRows[+i].sh=t.value;return}
+  if(t.dataset&&t.dataset.gm){const [i,k]=t.dataset.gm.split(':');if(k==='n'){gManual.rows[+i].n=t.value;gManual.open=true}}});
+document.addEventListener('toggle',e=>{const t=e.target;if(t.matches&&t.matches('[data-gmanual]')&&gManual)gManual.open=t.open},true);
+
+
 function header(){
   const {date:today}=nowInfo();
-  $('subtitle').innerHTML=S.level?`<span class="lvbadge">${LV().name}</span>${S.subjList.length?S.subjList.length+' วิชาในโรงเรียน':''}${goalOn()?' · '+esc(LV().goalTab):''}`:'วางแผนอ่านหนังสือ ประถม · ม.ต้น · ม.ปลาย';
+  $('subtitle').innerHTML=S.level?`<span class="lvbadge">${esc(termName(S.live))}</span>${S.subjList.length?S.subjList.length+' วิชา':''}${goalOn()?' · '+esc(LV().goalTab):''}`:'วางแผนอ่านหนังสือ ประถม · ม.ต้น · ม.ปลาย';
   let up=active().map(s=>({s,d:S.subjects[s.c].exam})).filter(o=>o.d>=today).sort((a,b)=>a.d<b.d?-1:1)[0];
   const gUp=goalOn()&&S.goal.examDate>=today;
   $('count').innerHTML=!S.level?'':up?`<b class="mono">${dIdx(up.d)-dIdx(today)}</b><span class="muted small">วันถึงสอบในโรงเรียน<br>${esc(up.s.sh)} · ${thDate(up.d)}</span>`:gUp?`<b class="mono">${dIdx(S.goal.examDate)-dIdx(today)}</b><span class="muted small">วันถึง${esc(LV().goalTab)}<br>${thDate(S.goal.examDate)}</span>`:'';
@@ -1151,10 +1582,11 @@ function header(){
   const missed=S.plan.filter(x=>!x.done&&!x.moved&&(x.date<today||(x.date===today&&x.e<min))&&x.date>=addD(today,-3)).length;
   let h='';
   const ex=active().filter(s=>!S.subjects[s.c].real);
-  if(ex.length)h+=`<div class="banner info"><span class="small">ยังไม่มีวันสอบจริงของ <b>${ex.map(s=>esc(s.sh)).join(', ')}</b> ตอนนี้ใช้วันตัวอย่างไปก่อน ใส่วันจริงได้ที่แท็บ “สอบในโรงเรียน”</span><button class="btn" data-go="subj">ใส่วันสอบ</button></div>`;
+  if(ex.length)h+=`<div class="banner info"><span class="small">ยังไม่มีวันสอบจริงของ <b>${ex.map(s=>esc(s.sh)).join(', ')}</b> ตอนนี้ใช้วันตัวอย่างไปก่อน ใส่วันจริงได้ที่แท็บ “สอบ/เกรด”</span><button class="btn" data-go="subj">ใส่วันสอบ</button></div>`;
   if(LINE_OA&&!S.lineAsk&&S.plan.filter(x=>x.done).length>=3)h+=`<div class="banner info"><span class="small">ใช้มาหลายวันแล้ว เก่งมาก! ติดตาม <b>Sea To University</b> ทาง LINE เพื่อรับข่าวฟีเจอร์ใหม่ ทิปส์อ่านหนังสือ และวันสำคัญของการสอบ</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn line" data-act="lineoa">ติดตาม LINE</button><button class="btn" data-act="linelater">ไว้ทีหลัง</button></span></div>`;
   if(LINE_GROUP&&grpOpen)h+=`<div class="banner info grp"><div class="small"><b style="font-size:.95rem">กลุ่มเพื่อนอ่านหนังสือ Sea To University</b><ul><li>ใช้ชื่อเล่นหรือนามแฝงได้ ไม่ต้องใช้ชื่อหรือรูปจริง</li><li>ห้ามขอเบอร์ ที่อยู่ หรือชวนไปคุยส่วนตัว และห้ามขายของ</li><li>ถ้าเจอข้อความไม่เหมาะสม แจ้งแอดมินในกลุ่มได้ทันที</li></ul>${LINE_GROUP_CODE?`<div class="grpcode">รหัสเข้ากลุ่ม <b class="mono">${esc(LINE_GROUP_CODE)}</b> <button class="btn sm" data-act="grpcopy">คัดลอกรหัส</button></div>`:''}${grpMsg?`<div style="color:var(--accent)">${esc(grpMsg)}</div>`:''}</div><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn line" data-act="grpgo">เปิด LINE เข้ากลุ่ม</button><button class="btn" data-act="grpclose">ปิด</button></span></div>`;
   else if(LINE_GROUP&&!S.groupAsk&&S.plan.filter(x=>x.done).length>=5&&!(LINE_OA&&!S.lineAsk))h+=`<div class="banner info"><span class="small">มีกลุ่ม LINE ของเพื่อน ๆ ที่ใช้ Sea To University แล้ว มาอ่านหนังสือ ถามการบ้าน และให้กำลังใจกันได้</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn line" data-act="grpshow">เข้ากลุ่ม</button><button class="btn" data-act="grplater">ไว้ทีหลัง</button></span></div>`;
+  if(S.level&&S.liveAsk&&S.setupDone)h+=`<div class="banner info"><span class="small">แอปตั้งเทอมที่กำลังเรียนเป็น <b>${esc(termName(S.live))}</b> ถูกไหม? ตารางเรียน ตารางสอบ และเกรดจะเก็บแยกตามเทอมนี้</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn primary" data-act="liveok">ถูกแล้ว</button><button class="btn" data-act="livefix">แก้ชั้น/เทอม</button></span></div>`;
   if(S.sample)h+=`<div class="banner info"><span class="small">ตอนนี้เป็น<b>ข้อมูลตัวอย่าง</b> พร้อมใช้จริงเมื่อไรให้ลบตัวอย่างแล้วเริ่มกรอกของตัวเอง</span><button class="btn" data-act="clearsample">ลบตัวอย่าง เริ่มของฉัน</button></div>`;
   const odT=tOverdue();
   if(odT.length&&tab!=='task'){const o=odT[0];h+=`<div class="banner" style="background:var(--exam-soft)"><span class="small"><b style="color:var(--exam)">ค้างส่ง ${odT.length} ชิ้น:</b> ${esc(o.name)} (${esc(tSubName(o))}) ${dueLabel(o)}${odT.length>1?` และอีก ${odT.length-1} ชิ้น`:''}</span><span style="display:flex;gap:6px;flex-wrap:wrap">${odT.length===1?`<button class="btn danger" data-tsent="${o.id}">ส่งแล้ว</button><button class="btn" data-tman="${o.id}">จัดการ</button>`:'<button class="btn danger" data-go="task">ดูงานค้าง</button>'}</span></div>`}
@@ -1166,6 +1598,7 @@ function header(){
   const am=S.autoMsg;
   if(am&&am.date===today&&!am.seen)h+=`<div class="banner info"><span class="small">มี <b>${am.n} ช่วง</b>ที่ผ่านไปแล้วแต่ยังไม่ได้ติ๊ก แอปย้ายเนื้อหาที่ค้างมาไว้ในแผนข้างหน้าให้แล้ว ถ้าอ่านหรือทำไปแล้ว กลับไปติ๊กย้อนหลังได้ แผนจะปรับให้อีกครั้ง</span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn" data-act="amview">ดูวันที่ค้าง</button><button class="btn" data-act="amok">รับทราบ</button></span></div>`;
   if(missed)h+=`<div class="banner"><span class="small">มี ${missed} ช่วงอ่านที่ผ่านไปแล้วแต่ยังไม่ได้ติ๊ก งานที่ค้างจะถูกยกไปวันถัดไป</span><button class="btn primary" data-act="replan">จัดแผนใหม่</button></div>`;
+  if(tab!=='day')h=repOpen&&S.setupDone?repPanel():'';   // v26: แถบแจ้งเตือนขึ้นเฉพาะหน้าวันนี้ หน้าอื่นเห็นเนื้อหาทันที
   $('banner').innerHTML=h;$('banner').style.display=h?'flex':'none';$('banner').style.flexDirection='column';$('banner').style.gap='8px';
 }
 
@@ -1182,8 +1615,8 @@ function quickChips(list,act){const have=new Set(act==='gadd'?(S.goal?.subjects|
 function welcome(){
   const L=LV(),ok=S.subjList.length||goalOn();
   return `<div class="welcome"><div><h2>เริ่มวางแผน ${L.name}</h2><p class="muted small" style="margin:4px 0 0">ทำ 3 ขั้นนี้ แล้วแอปจะจัดเวลาอ่านหนังสือให้ทุกวัน</p></div>
-  <div class="section"><b>1. แตะวิชาที่จะสอบในโรงเรียน ${S.subjList.length?`<span class="small ok">เพิ่มแล้ว ${S.subjList.length} วิชา</span>`:''}</b><span class="small muted">แอปตั้งวันสอบตัวอย่างไว้ก่อน แก้เป็นวันจริงได้ที่แท็บ “สอบในโรงเรียน”</span>${quickChips(L.school,'qadd')}</div>
-  <div class="section"><b>2. ตารางเรียน ${S.classes.length?`<span class="small ok">ใส่แล้ว ${S.classes.length} คาบ</span>`:''}</b><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="schoolweek">ใส่เวลาโรงเรียน จ.–ศ. 08:00–16:00</button><button class="btn" data-go="sched">ปรับเอง / เพิ่มเรียนพิเศษ</button></div></div>
+  <div class="section"><b>1. แตะวิชาที่จะสอบในโรงเรียน ${S.subjList.length?`<span class="small ok">เพิ่มแล้ว ${S.subjList.length} วิชา</span>`:''}</b><span class="small muted">แอปตั้งวันสอบตัวอย่างไว้ก่อน แก้เป็นวันจริงได้ที่แท็บ “สอบ/เกรด”</span>${quickChips(L.school,'qadd')}</div>
+  <div class="section"><b>2. ตารางเรียน ${S.classes.length?`<span class="small ok">ใส่แล้ว ${S.classes.length} คาบ</span>`:''}</b><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="schoolweek">ใส่เวลาโรงเรียน จ.–ศ. 08:00–16:00</button><button class="btn" data-go="cls">ปรับเอง / เพิ่มเรียนพิเศษ</button></div></div>
   <div class="section"><b>3. ${esc(L.goalTitle)} ${goalOn()?`<span class="small ok">ตั้งแล้ว ${S.goal.subjects.length} วิชา</span>`:'<span class="small muted">ไม่บังคับ ทำทีหลังได้</span>'}</b><div><button class="btn" data-go="goal">ตั้งเป้าหมาย</button></div></div>
   <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn primary" data-act="setupdone" ${ok?'':'disabled'}>ดูแผนของฉัน</button>${ok?'':'<span class="small muted">เพิ่มวิชาอย่างน้อย 1 วิชา หรือตั้งเป้าหมายก่อน</span>'}</div></div>`;
 }
@@ -1193,9 +1626,11 @@ function riskList(){
     const x=S.subjects[s.c],r=required(s.c),done=S.plan.filter(p=>p.code===s.c&&p.done).length;
     const fut=S.plan.filter(p=>p.code===s.c&&!p.done&&(p.date>today||(p.date===today&&p.e>=min))).length;
     const rem=Math.max(0,r.total-done),gap=rem-fut,days=Math.max(1,dIdx(x.exam)-dIdx(today)),hard=hardTopics(s.c).length;
-    const score=(gap>0?1000+gap*10:0)+rem*(6-x.conf)/days+hard;
-    let why=gap>0?`แผนยังขาด ${gap} ช่วง ควรเพิ่มเวลาอ่าน`:`เหลือ ${rem} ช่วง · สอบอีก ${days} วัน · มั่นใจ ${Math.round(x.conf)}/5`;
+    const pg=pastGrade(s),w=crW(s)*gradeW(pg),cr=+M(s.c).cr||0;   // v26: หน่วยกิตมาก และวิชากลุ่มเดียวกันเทอมก่อนได้น้อย = เสี่ยงขึ้น
+    const score=(gap>0?1000+gap*10*w:0)+rem*(6-x.conf)/days*w+hard;
+    let why=`${cr} หน่วยกิต · `+(gap>0?`แผนยังขาด ${gap} ช่วง ควรเพิ่มเวลาอ่าน`:`เหลือ ${rem} ช่วง · สอบอีก ${days} วัน · มั่นใจ ${Math.round(x.conf)}/5`);
     if(hard)why+=` · บทที่ยาก ${hard} บท`;
+    if(pg&&pg.avg<=3)why+=` · เทอมก่อน ${pg.from}`;
     return {s,score,why,gap};
   }).sort((a,b)=>b.score-a.score);
 }
@@ -1263,7 +1698,7 @@ function viewDay(){
   }).join('');
   const rc=recallFor(sel);
   const recall=rc.length?`<div class="section"><h2>ทบทวนความจำ <span class="muted small">${rc.length} ข้อ · ข้อละ 10 นาที</span></h2><p class="small muted" style="margin:0">ปิดชีท แล้วเขียนหรือพูดสรุปบทนั้นจากความจำ จากนั้นเปิดชีทตรวจว่าลืมอะไร</p><div class="recall">${rc.map(r=>`<label><input type="checkbox" data-recall="${r.id}" ${S.recall[r.id]?'checked':''}><span><span class="sw" style="background:${col(r.code)}"></span> ${esc(M(r.code).sh)} บทที่ ${r.topic}${tName(r.code,r.topic)?' · '+esc(tName(r.code,r.topic)):''}${hardTopics(r.code).includes(r.topic)?'<span class="hardtag">ยาก</span>':''} <span class="muted small">(อ่านไปเมื่อ ${r.k} วันก่อน)</span></span></label>`).join('')}</div></div>`:'';
-  return `${summary()}<div class="section"><div class="strip" id="strip">${strip}</div></div>
+  return `${summary()}${todayTasks()}<div class="section"><div class="strip" id="strip">${strip}</div></div>
   <div class="section"><div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px"><h2>วัน${DWL[wd]}ที่ ${dt.getDate()} ${MON[dt.getMonth()]}${sel===today?' · วันนี้':''}</h2><span class="muted small mono">${doneN}/${studyN} ช่วงอ่าน · ${+(studyN*S.settings.slot/60).toFixed(1)} ชม.</span></div>
   <div class="daytools"><div class="step"><span>อ่านวันนี้</span><button data-cap="-1" aria-label="ลดหนึ่งช่วง">−</button><b>${capFor(sel)}</b><button data-cap="1" aria-label="เพิ่มหนึ่งช่วง">+</button><span>ช่วง</span>${S.dayCap[sel]!=null?'<button class="btn sm" data-act="capreset" style="width:auto;height:auto">ใช้ค่าปกติ</button>':''}</div>
   <span class="small muted">${studyN<capFor(sel)&&sel>=today?(()=>{const fr=freeSlots(sel,sel===today?nowInfo().min:null).length;return fr<capFor(sel)?`วันนี้มีเวลาว่างพอแค่ ${fr} ช่วง`:studyN?`วันนี้อ่าน ${studyN} ช่วงก็พอ แผนกระจายส่วนที่เหลือไปวันอื่นแล้ว`:'วันนี้ไม่ต้องอ่านเพิ่ม แผนกระจายไปวันอื่นแล้ว'})():`ค่าปกติวัน${DWL[wd]} ${S.settings.capDays[wd]} ช่วง`}</span></div>
@@ -1295,7 +1730,7 @@ function viewPlan(){
     days+=`<div class="planday"><div class="small mono">${thDate(d)}</div><div class="chips">${ex}${Object.entries(cnt).map(([c,n])=>`<span class="pchip"><span class="sw" style="background:${col(c)}"></span>${esc(M(c).sh)} ×${n}</span>`).join('')||(ex?'':'<span class="muted small">พัก</span>')}</div></div>`;
   }
   const total=S.plan.filter(x=>x.date>=today).length;
-  return `<div class="repcta"><div><b>ส่งรายงานให้ผู้ปกครอง</b><span class="small muted">สรุป 7 วันล่าสุด ส่งเป็นลิงก์ทาง LINE ผู้ปกครองเปิดดูได้ทันที</span></div><button class="btn primary" data-act="repopen">📤 ส่งรายงาน</button></div>
+  return `${replanCard()}<div class="repcta"><div><b>ส่งรายงานให้ผู้ปกครอง</b><span class="small muted">สรุป 7 วันล่าสุด ส่งเป็นลิงก์ทาง LINE ผู้ปกครองเปิดดูได้ทันที</span></div><button class="btn primary" data-act="repopen">📤 ส่งรายงาน</button></div>
   ${badgeSection()}
   <div class="section"><h2>ความครอบคลุมแต่ละวิชา</h2><p class="small muted" style="margin:0">จำนวนช่วง (ช่วงละ ${S.settings.slot} นาที) ที่ควรใช้ คำนวณจากจำนวนบท ความมั่นใจ และหน่วยกิต ถ้าขาด ให้เพิ่มชั่วโมงอ่านต่อวันในแท็บตั้งค่า</p>
   <div class="tablebox"><table><thead><tr><th>วิชา</th><th>วันสอบ</th><th>ควรใช้</th><th>จัดไว้</th><th>ทำแล้ว</th><th>สถานะ</th></tr></thead><tbody>${cov}</tbody></table></div></div>
@@ -1308,7 +1743,7 @@ function viewSubj(){
     const x=S.subjects[s.c],r=required(s.c),dn=S.plan.filter(p=>p.code===s.c&&p.done).length,pct=Math.min(100,Math.round(dn/r.total*100)),id=esc(s.c);
     const del=confirmDel===s.c?`<div class="confirmbox"><span class="small">ลบ ${esc(s.sh)} และความคืบหน้า ${dn} ช่วง?</span><button class="btn sm" data-delsubj="${id}">ลบวิชา</button><button class="btn sm" data-act="delno">ยกเลิก</button></div>`:`<button class="btn sm" data-askdel="${id}">ลบ</button>`;
     return `<tr><td><input type="checkbox" id="on-${id}" data-f="on" data-c="${id}" ${x.on?'checked':''} aria-label="รวมในแผน"></td>
-    <td><div class="chip"><span class="sw" style="background:${col(s.c)}"></span>${s.auto?'':esc(s.c)+' · '}${s.cr} หน่วยกิต</div><div>${esc(s.th)}</div><input class="shin" id="sh-${id}" data-m="sh" data-c="${id}" value="${esc(s.sh)}" aria-label="ชื่อย่อ" title="ชื่อย่อที่แสดงในแผน"></td>
+    <td><div class="chip"><span class="sw" style="background:${col(s.c)}"></span>${s.auto?'':esc(s.c)+' · '}<select data-m="cr" data-c="${id}" aria-label="หน่วยกิต ${esc(s.sh)}">${crOpts(s.cr)}</select> หน่วยกิต</div><div>${esc(s.th)}</div><input class="shin" id="sh-${id}" data-m="sh" data-c="${id}" value="${esc(s.sh)}" aria-label="ชื่อย่อ" title="ชื่อย่อที่แสดงในแผน"></td>
     <td><input type="date" id="ex-${id}" data-f="exam" data-c="${id}" value="${x.exam}">${x.real?'':`<div class="small" style="color:var(--warn)">วันตัวอย่าง <button class="btn small" data-confirm="${id}" style="padding:1px 8px">วันนี้ถูกแล้ว</button></div>`}</td>
     <td><input type="time" id="et-${id}" data-f="et" data-c="${id}" value="${x.et}"> – <input type="time" id="ee-${id}" data-f="ee" data-c="${id}" value="${x.ee}"></td>
     <td><input type="number" id="tp-${id}" min="1" max="30" data-f="topics" data-c="${id}" value="${x.topics}"></td>
@@ -1319,10 +1754,10 @@ function viewSubj(){
   }).join('');
   const d0=addD(nowInfo().date,21);
   const form=`<details class="addbox" id="addsubbox" ${showAdd||!S.subjList.length?'open':''}><summary>เพิ่มวิชา</summary><div class="addsub">
-    <label class="wide">ชื่อวิชา *<input id="n-th" placeholder="เช่น ชีววิทยาทั่วไป"></label>
-    <label>ชื่อย่อ<input id="n-sh" placeholder="เช่น ชีวะ"></label>
-    <label>รหัสวิชา<input id="n-c" placeholder="เช่น 512101"></label>
-    <label>หน่วยกิต<select id="n-cr">${[1,2,3,4,5,6].map(v=>`<option ${v===3?'selected':''}>${v}</option>`).join('')}</select></label>
+    <label class="wide">ชื่อวิชา *<input id="n-th" placeholder="เช่น ฟิสิกส์ 3"></label>
+    <label>ชื่อย่อ<input id="n-sh" placeholder="เช่น ฟิสิกส์"></label>
+    <label>รหัสวิชา<input id="n-c" placeholder="เช่น ว32203"></label>
+    <label>หน่วยกิต<select id="n-cr">${crOpts(1.5)}</select></label>
     <label>วันสอบ *<input type="date" id="n-exam" value="${d0}"></label>
     <label>เริ่มสอบ<input type="time" id="n-et" value="09:00"></label>
     <label>สอบเสร็จ<input type="time" id="n-ee" value="12:00"></label>
@@ -1330,41 +1765,24 @@ function viewSubj(){
     <label>ความมั่นใจตอนนี้<select id="n-cf">${[1,2,3,4,5].map(v=>`<option value="${v}" ${v===3?'selected':''}>${v}${v===1?' ไม่รู้เรื่อง':v===5?' มั่นใจมาก':''}</option>`).join('')}</select></label>
     <div class="wide" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><button class="btn primary" data-act="addsubj">เพิ่มวิชานี้</button><span class="small" id="n-msg" style="color:var(--warn)"></span></div>
   </div></details>`;
-  return `<div class="section"><h2>สอบในโรงเรียน</h2><p class="small muted" style="margin:0">ใส่วันและเวลาสอบ จำนวนบทหรือหัวข้อที่ออกสอบ และความมั่นใจ (1–5) ค่าความมั่นใจจะปรับเองเมื่อกด “ง่าย” หรือ “ยาก” หลังอ่านแต่ละช่วง เอาเครื่องหมายช่อง “ใช้” ออก ถ้าไม่ต้องการให้วิชานั้นอยู่ในแผนชั่วคราว</p>
+  return `<div class="section"><h2 style="font-size:1rem">วิชาและวันสอบเทอมนี้</h2><p class="small muted" style="margin:0">ใส่วันและเวลาสอบ จำนวนบทหรือหัวข้อที่ออกสอบ และความมั่นใจ (1–5) ค่าความมั่นใจจะปรับเองเมื่อกด “ง่าย” หรือ “ยาก” หลังอ่านแต่ละช่วง เอาเครื่องหมายช่อง “ใช้” ออก ถ้าไม่ต้องการให้วิชานั้นอยู่ในแผนชั่วคราว</p>
   <span class="small muted">แตะเพื่อเพิ่มวิชาที่ใช้บ่อย</span>${quickChips(LV().school,'qadd')}
   ${S.subjList.length?`<div class="tablebox"><table><thead><tr><th>ใช้</th><th>วิชา / ชื่อย่อ</th><th>วันสอบ</th><th>เวลาสอบ</th><th>บท</th><th>ความมั่นใจ</th><th>ความคืบหน้า</th><th></th></tr></thead><tbody>${rows}</tbody></table></div>`:'<div class="empty">ยังไม่มีวิชา เริ่มเพิ่มวิชาแรกได้เลย</div>'}
   ${form}</div>`;
 }
 
 function viewSched(){
-  const {date:today}=nowInfo();
-  const order=[1,2,3,4,5,6,0];
-  const krow=k=>`<div class="krow"><select data-k="${k.id}" data-kf="d" aria-label="วัน">${order.map(d=>`<option value="${d}" ${k.d===d?'selected':''}>${DWL[d]}</option>`).join('')}</select>
-    <span class="ktime"><input type="time" data-k="${k.id}" data-kf="s" value="${k.s}" aria-label="เริ่ม"><span>–</span><input type="time" data-k="${k.id}" data-kf="e" value="${k.e}" aria-label="จบ"></span>
-    <select class="grow" data-k="${k.id}" data-kf="c" aria-label="วิชา">${subjOpts(k.c)}</select>${k.c?'':`<input class="grow" data-k="${k.id}" data-kf="label" value="${k.label||''}" placeholder="ชื่อคาบ/กิจกรรม">`}
-    <button class="btn sm" data-delk="${k.id}">ลบ</button></div>`;
-  // แสดงครบ 7 วัน (รวมเสาร์-อาทิตย์) แต่ละวันมีปุ่มเพิ่มคาบของวันนั้น
-  // สีประจำวันแบบไทย: จันทร์เหลือง อังคารชมพู พุธเขียว พฤหัสส้ม ศุกร์ฟ้า เสาร์ม่วง อาทิตย์แดง
-  const week=order.map(d=>{const ks=S.classes.filter(k=>k.d===d).sort((p,q)=>toMin(p.s)-toMin(q.s));
-    const mins=ks.reduce((a,k)=>a+Math.max(0,toMin(k.e)-toMin(k.s)),0);
-    return `<div class="dayblk d${d}"><div class="dayhead dh"><span class="dbadge" aria-hidden="true">${DW[d].replace('.','')}</span><span class="dname">${DWL[d]}</span><span class="dsum">${ks.length?`${ks.length} คาบ · ${+(mins/60).toFixed(1)} ชม.`:'ว่าง'}</span><button class="btn sm addk" data-addk="${d}" aria-label="เพิ่มคาบวัน${DWL[d]}">+ เพิ่มคาบ</button></div>${ks.length?ks.map(krow).join(''):'<div class="small knone">ยังไม่มีคาบ กด “+ เพิ่มคาบ” ถ้ามีเรียนพิเศษหรือกิจกรรม</div>'}</div>`}).join('');
-  const exs=S.exceptions.filter(x=>x.date>=today).sort((p,q)=>p.date<q.date?-1:1).map(x=>{
-    const ref=x.type==='cancel'?S.classes.find(k=>k.id===x.ref):null;
-    return `<div class="krow"><span class="mono small" style="min-width:96px">${thDate(x.date)}</span><span class="grow">${x.type==='cancel'?`งดคาบ ${ref?clsName(ref)+' '+ref.s:''}`:`เพิ่ม ${clsName(x)} ${x.s}–${x.e}`}</span><button class="btn sm" data-delex="${x.id}">ยกเลิก</button></div>`}).join('');
   const st=S.settings,f=(k,l,t,extra='')=>`<label for="st-${k}">${l}<input id="st-${k}" type="${t}" data-s="${k}" value="${st[k]}" ${extra}></label>`;
-  return `${themePicker()}<div class="section"><h2>ตารางเรียนประจำสัปดาห์</h2><p class="small muted" style="margin:0">แก้วัน เวลา หรือวิชาได้เลย แผนอ่านจะจัดใหม่ทันที ระบบเว้นเวลาก่อนและหลังคาบ 15 นาทีไว้เดินทาง ถ้าเปลี่ยนแค่บางวัน (งดคาบ/เรียนชดเชย) ให้ทำที่แท็บแผนรายวันของวันนั้น</p>
-  <div class="weekblk">${week}</div>
-  <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-act="schoolweek">ใส่เวลาโรงเรียน จ.–ศ. 08:00–16:00</button></div></div>
-  ${exs?`<div class="section"><h2>เปลี่ยนเฉพาะวัน</h2><div class="klist">${exs}</div></div>`:''}
+  return `${themePicker()}
   <div class="section"><h2>เวลาอ่านหนังสือ</h2><div class="settings">
   ${f('wdStart','วันเรียน เริ่มได้','time')}${f('wdEnd','วันเรียน หยุดอ่าน','time')}
   ${f('weStart','เสาร์-อาทิตย์ เริ่มได้','time')}${f('weEnd','เสาร์-อาทิตย์ หยุดอ่าน','time')}
   ${f('slot','ความยาว 1 ช่วง (นาที)','number','min="25" max="90" step="5"')}${f('brk','พักระหว่างช่วง (นาที)','number','min="5" max="30" step="5"')}
-  ${f('classEnd','มีคาบเรียนถึงวันที่ (ว่างไว้ = ทุกสัปดาห์)','date')}
   </div>
   <h3 style="margin-top:6px">จำนวนช่วงอ่านต่อวัน</h3><div class="capgrid">${[1,2,3,4,5,6,0].map(d=>`<label for="cap-${d}">${DWL[d]}<input id="cap-${d}" type="number" min="0" max="14" data-capday="${d}" value="${st.capDays[d]}"></label>`).join('')}</div>
-  <p class="small muted" style="margin:0">ช่วงละ ${st.slot} นาที ถ้าอยากเปลี่ยนเฉพาะวันไหน ให้กด − / + ที่หน้าแผนรายวันของวันนั้น เว้นพักกลางวัน 12:00–13:00 และมื้อเย็น 18:00–19:00 ให้เสมอ</p></div>
-  <div class="section"><h2>ระดับชั้น</h2><div class="row2" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span>ตอนนี้: <b>${S.level?LV().name:'ยังไม่ได้เลือก'}</b></span>${['primary','lower','upper'].filter(l=>l!==S.level).map(l=>`<button class="btn" data-level="${l}">เปลี่ยนเป็น ${LEVELS[l].name}</button>`).join('')}</div><p class="small muted" style="margin:0">เปลี่ยนระดับชั้นแล้ววิชาในโรงเรียนและตารางเรียนยังอยู่ ส่วนเป้าหมายจะเริ่มชุดใหม่ของระดับนั้น</p></div>
+  <p class="small muted" style="margin:0">ช่วงละ ${st.slot} นาที ถ้าอยากเปลี่ยนเฉพาะวันไหน ให้กด − / + ที่หน้าวันนี้ของวันนั้น เว้นพักกลางวัน 12:00–13:00 และมื้อเย็น 18:00–19:00 ให้เสมอ · ตารางเรียนอยู่ที่แท็บ “ตารางเรียน”</p></div>
+  <div class="section"><h2>ระดับชั้น</h2><div class="row2" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><span>ตอนนี้: <b>${S.level?LV().name:'ยังไม่ได้เลือก'}</b>${S.level?` · ${esc(termName(S.live))}`:''}</span>${['primary','lower','upper'].filter(l=>l!==S.level).map(l=>`<button class="btn" data-level="${l}">เปลี่ยนเป็น ${LEVELS[l].name}</button>`).join('')}</div><p class="small muted" style="margin:0">เปลี่ยนระดับชั้นแล้ววิชาในโรงเรียนและตารางเรียนยังอยู่ ส่วนเป้าหมายจะเริ่มชุดใหม่ของระดับนั้น · ชั้นและเทอมแก้ได้ที่ปุ่ม “แก้ชื่อเทอม” ในแท็บตารางเรียน</p></div>
+  <div class="section"><h2>อื่น ๆ</h2><div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" data-tab="fb">💬 ส่งความเห็นเกี่ยวกับแอป</button><button class="btn" data-act="privacy">นโยบายความเป็นส่วนตัว</button></div></div>
   ${backupView()}`;
 }
 function stats(x){return {subj:(x.subjList||[]).length,done:(x.plan||[]).filter(p=>p.done).length}}
@@ -1439,7 +1857,7 @@ function viewGoal(){
     return `<div class="krow"><input type="checkbox" data-dldone="${x.id}" ${x.done?'checked':''} aria-label="เสร็จแล้ว"><input class="grow" data-dl="${x.id}" data-dlk="title" value="${esc(x.title)}" aria-label="ชื่อ"><input type="date" data-dl="${x.id}" data-dlk="date" value="${x.date}" aria-label="วันที่"><span class="small ${left!=null&&left>=0&&left<=7&&!x.done?'bad':'muted'}" style="min-width:70px">${x.date?(left>0?`อีก ${left} วัน`:left===0?'วันนี้':'ผ่านแล้ว'):'ยังไม่ใส่วัน'}</span><button class="btn sm" data-dldel="${x.id}">ลบ</button></div>`}).join('');
   const ck=(g.checklist||[]).map(x=>`<label class="krow" style="cursor:pointer"><input type="checkbox" data-ck="${x.id}" ${x.done?'checked':''}><span class="grow" style="${x.done?'text-decoration:line-through;color:var(--muted)':''}">${esc(x.title)}</span><button class="btn sm" data-ckdel="${x.id}">ลบ</button></label>`).join('');
   const ckDone=(g.checklist||[]).filter(x=>x.done).length;
-  return `<div class="section"><h2>${esc(L.goalTitle)}</h2>
+  return `<div class="backbar"><button class="btn sm" data-tab="exam">‹ กลับตารางสอบ/เกรด</button></div><div class="section"><h2>${esc(L.goalTitle)}</h2>
   <div class="settings">
     <label for="g-title">ชื่อเป้าหมาย<input id="g-title" data-gf="title" value="${esc(g.title)}" placeholder="${esc(L.goalHint)}" style="width:180px"></label>
     <label for="g-exam">วันสอบหลัก<input type="date" id="g-exam" data-gf="examDate" value="${g.examDate}"></label>
@@ -1482,7 +1900,10 @@ function viewFb(){
   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center"><a class="btn primary" id="fb-line" href="#" target="_blank" rel="noopener">ส่งทาง LINE</a><button class="btn" data-act="fbcopy">คัดลอกข้อความ</button><span class="small" id="fb-msg" style="color:var(--accent)"></span></div>
   <p class="small muted" style="margin:0">กด “ส่งทาง LINE” แล้วเลือกแชตที่จะส่ง เช่น กลุ่มเพื่อนที่ทดลองใช้ หรือคนที่ชวนคุณมาใช้แอปนี้</p></div>`;
 }
+let lastTab=null;
 function render(){
+  ensureLive();
+  let jump=null;if(tab==='subj'){tab='exam';jump='examsec'}
   header();
   $('yr').textContent=new Date().getFullYear();$('appver').textContent=APP_VER;
   renderNews();
@@ -1490,12 +1911,14 @@ function render(){
   if(tab==='sched')prepBk();
   $('lineFoot').hidden=!LINE_OA;$('grpFoot').hidden=!LINE_GROUP;
   {const n=tOverdue().length,b=$('tbadge');b.textContent=n;b.hidden=!n}
-  document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===tab));
-  $('wrap').dataset.level=S.level||'';$('tabs').hidden=!S.level;$('goaltab').textContent=S.level?LV().goalTab:'เป้าหมาย';
+  {const nk={task:'day',goal:'exam',fb:'sched',privacy:'sched'}[tab]||tab;document.querySelectorAll('#tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===nk))}
+  $('wrap').dataset.level=S.level||'';$('tabs').hidden=!S.level;
   if(!S.level&&tab!=='sched'&&tab!=='fb'){$('banner').style.display='none';$('view').innerHTML=picker();return}
   if(tab==='goal'&&!S.goal)S.goal=newGoal(S.level);
-  $('view').innerHTML=tab==='day'?viewDay():tab==='plan'?viewPlan():tab==='subj'?viewSubj():tab==='fb'?viewFb():tab==='privacy'?viewPrivacy():tab==='task'?viewTask():tab==='goal'?viewGoal():viewSched();
+  $('view').innerHTML=tab==='day'?viewDay():tab==='plan'?viewPlan():tab==='cls'?viewCls():tab==='exam'?viewExam():tab==='fb'?viewFb():tab==='privacy'?viewPrivacy():tab==='task'?viewTask():tab==='goal'?viewGoal():viewSched();
   if(tab==='fb')fbUpdate();
+  if(tab!==lastTab){if(lastTab!==null){gMsg='';planMsg='';if(tab!=='cls')ttMsg=''}lastTab=tab;const v=$('view');if(motionOn()){v.classList.remove('enter');void v.offsetWidth;v.classList.add('enter');clearTimeout(render.t);render.t=setTimeout(()=>v.classList.remove('enter'),800)}}
+  if(jump)setTimeout(()=>{const el=$(jump);if(el)el.scrollIntoView({block:'start'})},0);
   const a=document.querySelector('.day[aria-pressed="true"]');if(a)a.scrollIntoView({block:'nearest',inline:'center'});
 }
 
@@ -1505,11 +1928,12 @@ document.addEventListener('click',e=>{
   if(featClick(t))return;
   if(t.dataset.tab){tab=t.dataset.tab;tv=null;draft=null;render();return}
   if(taskClick(t))return;
-  if(t.dataset.level){const lv=t.dataset.level,first=!S.level;S.level=lv;S.goal=newGoal(lv);
+  if(v26Click(t))return;
+  if(t.dataset.level){const lv=t.dataset.level,first=!S.level;S.level=lv;S.goal=newGoal(lv);if(S.liveAsk&&S.live)S.live.yr=defYr(lv);
     if(first&&!S.subjList.length){S.settings={...S.settings,...LEVELS[lv].settings,capDays:[...LEVELS[lv].settings.capDays]}}
     if(first)tab='day';generate();render();window.scrollTo(0,0);return}
   if(t.dataset.qadd){const th=t.dataset.qadd;if(S.subjList.some(x=>x.th===th))return;const c='S'+uid().slice(1),today=nowInfo().date;
-    S.subjList.push({c,th,sh:shortName(th),cr:3,ci:freeCi(),auto:true});
+    S.subjList.push({c,th,sh:shortName(th),cr:S.level==='primary'?1:1.5,ci:freeCi(),auto:true});
     S.subjects[c]={exam:addD(today,28),et:'09:00',ee:'10:30',real:false,topics:5,conf:3,on:true};generate();render();return}
   if(t.dataset.tcas){const name=t.dataset.tcas,it=tcasItem(name);if(S.goal.subjects.some(x=>x.name===name))return;
     S.goal.subjects.push({c:uid().slice(1),name,sh:shortName(name),weight:20,target:70,ci:freeCi(),adj:0});
@@ -1572,7 +1996,6 @@ document.addEventListener('click',e=>{
     S.classes.push({id:uid(),d,s:hm(st),e:hm(Math.min(st+60,1439)),c:S.subjList[0]?.c||''});save();generate();render();return}
   if(act==='addk'){S.classes.push({id:uid(),d:1,s:'08:00',e:'09:00',c:S.subjList[0]?.c||''});save();render();return}
   if(act==='startadd'){tab='subj';showAdd=true;render();setTimeout(()=>{const i=$('n-th');if(i)i.focus()},0);return}
-  if(t.dataset.themePick){applyTheme(t.dataset.themePick);render();return}
   if(t.dataset.act==='themego'){tab='sched';tv=null;render();const e=$('themeSec');if(e)e.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(repClick(t))return;
   if(t.dataset.news){const n=newsItems().length;newsIdx=(newsIdx+ +t.dataset.news+n)%n;newsUntil=Date.now()+20000;renderNews();return}
@@ -1586,7 +2009,7 @@ document.addEventListener('click',e=>{
   if(act==='grpcopy'){copyTxt(LINE_GROUP_CODE).then(()=>{grpMsg='คัดลอกรหัสแล้ว วางตอน LINE ถามรหัสได้เลย';render()},()=>{grpMsg='คัดลอกอัตโนมัติไม่ได้ จำรหัสไว้แล้วพิมพ์เองนะ';render()});return}
   if(act==='grpgo'){S.groupAsk=true;save();if(LINE_GROUP_CODE)copyTxt(LINE_GROUP_CODE).catch(()=>{});window.open(LINE_GROUP,'_blank','noopener');grpOpen=false;render();return}
   if(act==='linelater'){S.lineAsk=true;save();render();return}
-  if(act==='clearsample'){S=blank();save();tab='subj';showAdd=true;render();return}
+  if(act==='clearsample'){const o=S;S=blank();['terms','live','curTerm','gYear','gpaTarget','since','termStart','arch','level','goal','badges','nick'].forEach(k=>{if(o[k]!==undefined)S[k]=o[k]});save();tab='subj';showAdd=true;render();return}
   if(act==='delno'){confirmDel=null;render();return}
   if(act==='addsubj'){
     const th=$('n-th').value.trim(),sh=$('n-sh').value.trim(),exam=$('n-exam').value,et=$('n-et').value||'09:00',ee=$('n-ee').value||'12:00';
@@ -1597,7 +2020,7 @@ document.addEventListener('click',e=>{
     if(!c)c='S'+uid().slice(1);
     if(hasS(c)){$('n-msg').textContent='มีวิชารหัสนี้แล้ว';return}
     const used=new Set(S.subjList.map(x=>x.ci));let ci=0;while(used.has(ci)&&ci<11)ci++;if(used.has(ci))ci=S.subjList.length%12;
-    S.subjList.push({c,th,sh:sh||(th.length>14?th.slice(0,14)+'…':th),cr:+$('n-cr').value||3,ci,auto:!$('n-c').value.trim()});
+    S.subjList.push({c,th,sh:sh||(th.length>14?th.slice(0,14)+'…':th),cr:+$('n-cr').value||1.5,ci,auto:!$('n-c').value.trim()});
     S.subjects[c]={exam,et,ee,real:true,topics:Math.max(1,+$('n-tp').value||1),conf:+$('n-cf').value||3,on:true};
     S.sample=false;showAdd=true;generate();render();
     const m=$('n-msg');if(m){m.style.color='var(--accent)';m.textContent=`เพิ่ม ${th} แล้ว เพิ่มวิชาต่อไปได้เลย`}
@@ -1612,7 +2035,10 @@ document.addEventListener('click',e=>{
   if(act==='bkcheck'){stageImport($('bk-in').value);return}
   if(act==='impno'){pendingImport=null;render();return}
   if(act==='impyes'){try{localStorage.setItem(KEY+'-before-import',JSON.stringify(S))}catch(e){}
-    S=pendingImport.data;pendingImport=null;sel=nowInfo().date;generate();bkMsg={t:'นำเข้าข้อมูลแล้ว'};render();return}
+    const o=S;S=pendingImport.data;pendingImport=null;
+    // v26: เกรดและเทอมที่มีในเครื่องนี้แต่ไม่มีในข้อมูลสำรอง เก็บไว้ ไม่ให้หาย
+    if(!Array.isArray(S.terms))S.terms=[];(o.terms||[]).forEach(t=>{if(!S.terms.some(x=>x.id===t.id))S.terms.push(t)});S.terms.sort(termOrder);
+    if(!S.live&&o.live)S.live=o.live;if(S.gpaTarget==null&&o.gpaTarget!=null)S.gpaTarget=o.gpaTarget;gInit=null;lostMemo=null;sel=nowInfo().date;generate();bkMsg={t:'นำเข้าข้อมูลแล้ว'};render();return}
   if(act==='impundo'){let p=null;try{p=normalize(JSON.parse(localStorage.getItem(KEY+'-before-import')));localStorage.removeItem(KEY+'-before-import')}catch(e){}
     if(p){S=p;generate();bkMsg={t:'ย้อนกลับเป็นข้อมูลเดิมแล้ว'}}render();return}
   if(act==='addextra'){const c=$('x-c').value,st=$('x-s').value,en=$('x-e').value;if(!st||!en||en<=st)return;
@@ -1623,7 +2049,7 @@ document.addEventListener('click',e=>{
   if(t.dataset.confirm){S.subjects[t.dataset.confirm].real=true;save();render();return}
   if(act==='reset'){confirmReset=true;render()}
   if(act==='reset-no'){confirmReset=false;render()}
-  if(act==='reset-yes'){confirmReset=false;S=blank();save();sel=nowInfo().date;tab='day';render()}
+  if(act==='reset-yes'){confirmReset=false;snap('reset');S=blank();save();sel=nowInfo().date;tab='day';render()}
 });
 document.addEventListener('input',e=>{const t=e.target;if(t.id==='rep-nick'){S.nick=t.value.slice(0,30);save();const a=$('repLine');if(a)a.href=repLineHref();return}if(t.dataset&&t.dataset.td&&draft&&t.dataset.td!=='due'){if(t.type==='checkbox')draft[t.dataset.td]=t.checked;else{draft[t.dataset.td]=t.value;if(t.dataset.td==='teacher')draft.tt=true}return}if(tab==='fb')fbUpdate()});
 document.addEventListener('toggle',e=>{const d=e.target;if(d.dataset&&d.dataset.tnbox){if(d.open)openTN=d.dataset.tnbox;else if(openTN===d.dataset.tnbox)openTN=null}},true);
@@ -1673,7 +2099,9 @@ function dailyCheck(){
   if(miss.length)S.autoMsg={date:today,n:miss.length,from:miss[miss.length-1].date};
   sel=today;generate();return true;
 }
-dailyCheck();loadNews();applyTheme(curTheme());
+ensureLive();dailyCheck();loadNews();applyTheme();
+// v26: ปรับแผนให้เองตอนเปิดแอปครั้งแรกของแต่ละสัปดาห์ (เทียบกับวันจันทร์ของสัปดาห์นี้)
+if(S.setupDone&&(S.subjList.length||goalOn())&&(!S.lastGen||S.lastGen<weekKey(nowInfo().date))){markMissed();generate()}
 document.addEventListener('click',e=>{if(e.target.closest('#repLine')){S.lastReport=nowInfo().date;save()}});
 window.addEventListener('hashchange',()=>{if(!routeHash())render()});
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;if(dailyCheck())render();loadNews()});
