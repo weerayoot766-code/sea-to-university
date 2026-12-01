@@ -579,8 +579,8 @@ if(!S.since){S.since=ds(new Date());try{localStorage.setItem(KEY,JSON.stringify(
 // ใส่ลิงก์ Google Form ตรงนี้ถ้ามี เช่น 'https://forms.gle/xxxx' ถ้าว่างไว้ ผู้ใช้จะส่งความเห็นผ่าน LINE แทน
 const FEEDBACK_FORM='';
 // ใส่ลิงก์ LINE OA ตรงนี้ เช่น 'https://lin.ee/xxxx' ถ้าว่างไว้ ปุ่มติดตาม LINE จะซ่อนทั้งหมด
-// เลขเวอร์ชันที่แสดงท้ายแอป ให้ตรงกับชื่อแคชใน sw.js (sea2uni-v26)
-const APP_VER='v26';
+// เลขเวอร์ชันที่แสดงท้ายแอป ให้ตรงกับชื่อแคชใน sw.js (sea2uni-v27)
+const APP_VER='v27';
 const LINE_OA='';
 // กลุ่ม LINE OpenChat ของผู้ใช้แอป (ห้องเดียว ม.ต้น + ม.ปลาย) ใส่ลิงก์เชิญ เช่น 'https://line.me/ti/g2/xxxx' ถ้าว่างไว้ ปุ่มเข้ากลุ่มจะซ่อนทั้งหมด
 const LINE_GROUP='';
@@ -2111,30 +2111,66 @@ render();routeHash();
 <script>
 if('serviceWorker' in navigator){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
 let deferredPrompt=null;const ib=document.getElementById('installBtn');
-// iPhone/iPad และเบราว์เซอร์ในแอป (LINE, Facebook, IG) ไม่มีหน้าต่างติดตั้งอัตโนมัติ จึงแสดงวิธีติดตั้งเองแทน
+// v27: ปุ่มติดตั้งขึ้นบนมือถือทุกเครื่องที่ยังไม่ได้ติดตั้ง
+// เครื่องที่มีหน้าต่างติดตั้ง (Chrome/Edge/Samsung บน Android, Chrome/Edge บนคอม) กดแล้วติดตั้งได้เลย
+// เครื่องอื่น (iPhone/iPad ทุกเบราว์เซอร์, Firefox, เบราว์เซอร์ของ Xiaomi Huawei OPPO vivo, Mac Safari, แอป LINE/Facebook) แสดงวิธีตามเบราว์เซอร์ที่ใช้
 const ua=navigator.userAgent||'';
 const isIOS=/iphone|ipad|ipod/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-const inApp=/\bLine\/|FBAN|FBAV|FB_IAB|Instagram|TikTok/i.test(ua);
-const installed=()=>navigator.standalone===true||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches);
+const isIPad=/ipad/i.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isAndroid=/android/i.test(ua);
+const inApp=/\bLine\/|FBAN|FBAV|FB_IAB|Instagram|TikTok|musical_ly|Bytedance|Messenger|Twitter|Snapchat|Pinterest|KAKAOTALK|\bwv\)/i.test(ua);
+const macSafari=!isIOS&&/Macintosh/.test(ua)&&/Safari\//.test(ua)&&!/Chrome|Chromium|Edg\/|OPR\/|Firefox/.test(ua);
+const iosVer=(()=>{const m=ua.match(/OS (\d+)_(\d+)/);return m?+m[1]+(+m[2])/100:0})();
+const brw=isIOS?(/CriOS/.test(ua)?'chrome':/EdgiOS/.test(ua)?'edge':/FxiOS/.test(ua)?'firefox':/OPiOS|OPT\//.test(ua)?'opera':'safari')
+  :/SamsungBrowser/i.test(ua)?'samsung':/MiuiBrowser|XiaoMi/i.test(ua)?'xiaomi':/HuaweiBrowser|HuaweiBrowser|HBPC/i.test(ua)?'huawei':/HeyTapBrowser|OppoBrowser|Coloros/i.test(ua)?'oppo':/VivoBrowser/i.test(ua)?'vivo'
+  :/Firefox\//.test(ua)?'firefox':/OPR\/|Opera/.test(ua)?'opera':/EdgA\/|Edg\//.test(ua)?'edge':/UCBrowser/i.test(ua)?'uc':/Chrome\//.test(ua)?'chrome':'other';
+const installed=()=>navigator.standalone===true||(window.matchMedia&&(matchMedia('(display-mode: standalone)').matches||matchMedia('(display-mode: fullscreen)').matches||matchMedia('(display-mode: minimal-ui)').matches));
 const ig=document.getElementById('installGuide');
 const shareIco='<span class="shr" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7.5 7.5L12 3l4.5 4.5"/><path d="M6 11H5a1 1 0 0 0-1 1v8a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-8a1 1 0 0 0-1-1h-1"/></svg></span>';
+const addHome='<b>เพิ่มไปยังหน้าจอโฮม</b>';
+const copyBox=(txt)=>`<p class="small muted" style="margin:0">${txt}</p><div class="acts"><button class="btn" id="igCopy">คัดลอกลิงก์</button><button class="btn" id="igClose">ปิด</button></div><span class="small ok" id="igMsg"></span>`;
+const tail='<p class="small muted" style="margin:0">เปิดจากไอคอนบนหน้าจอทุกครั้ง แอปจะเปิดเต็มจอ ใช้ได้แม้ไม่มีเน็ต และข้อมูลอยู่ครบ</p>';
 function guideHTML(){
-  if(inApp)return `<h2>เปิดในเบราว์เซอร์ก่อน แล้วค่อยติดตั้ง</h2><p class="small" style="margin:0">ตอนนี้เปิดแอปอยู่ในหน้าเว็บของ LINE หรือแอปโซเชียล ซึ่งติดตั้งลงหน้าจอโฮมไม่ได้</p>
-  <ol><li>กดปุ่ม <b>⋯</b> หรือ <b>⋮</b> ที่มุมจอ</li><li>เลือก <b>เปิดใน${isIOS?' Safari':'เบราว์เซอร์'}</b> (หรือ “เปิดด้วยเบราว์เซอร์อื่น”)</li><li>พอเปิดใน${isIOS?' Safari ':' Chrome '}แล้ว กดปุ่ม <b>ติดตั้งแอป</b> ด้านบนอีกครั้ง</li></ol>
-  <p class="small muted" style="margin:0">ไม่เจอเมนู? คัดลอกลิงก์ไปวางใน${isIOS?' Safari ':' Chrome '}เองได้</p>
-  <div class="acts"><button class="btn" id="igCopy">คัดลอกลิงก์</button><button class="btn" id="igClose">ปิด</button></div><span class="small ok" id="igMsg"></span>`;
-  return `<h2>ติดตั้ง Sea To University ลงหน้าจอโฮม</h2>
-  <ol><li>กดปุ่มแชร์ ${shareIco} ${/ipad/i.test(ua)||navigator.maxTouchPoints>1&&!/iphone/i.test(ua)?'ที่แถบด้านบน':'ที่แถบด้านล่างของ Safari'} <span class="small muted">(ถ้าไม่เห็น ให้กด <b>⋯</b> ก่อน)</span></li><li>เลื่อนหาแล้วเลือก <b>เพิ่มไปยังหน้าจอโฮม</b> (Add to Home Screen)</li><li>กด <b>เพิ่ม</b> ที่มุมขวาบน</li></ol>
-  <p class="small muted" style="margin:0">เปิดจากไอคอนบนหน้าจอโฮมทุกครั้ง แอปจะเปิดเต็มจอ ใช้ได้แม้ไม่มีเน็ต และข้อมูลอยู่ครบกว่าเปิดผ่าน Safari</p>
-  <div class="acts"><button class="btn" id="igClose">เข้าใจแล้ว</button></div>`;
+  if(inApp)return `<h2>เปิดในเบราว์เซอร์ก่อน แล้วค่อยติดตั้ง</h2><p class="small" style="margin:0">ตอนนี้เปิดแอปอยู่ในหน้าเว็บของ LINE หรือแอปโซเชียล ซึ่งติดตั้งลงหน้าจอไม่ได้</p>
+  <ol><li>กดปุ่ม <b>⋯</b> หรือ <b>⋮</b> ที่มุมจอ</li><li>เลือก <b>เปิดใน${isIOS?' Safari':'เบราว์เซอร์'}</b> (หรือ “เปิดด้วยเบราว์เซอร์อื่น”)</li><li>พอเปิดใน${isIOS?' Safari ':' Chrome '}แล้ว กดปุ่ม <b>ติดตั้งแอป</b> อีกครั้ง</li></ol>
+  ${copyBox(`ไม่เจอเมนู? คัดลอกลิงก์ไปวางใน${isIOS?' Safari ':' Chrome '}เองได้`)}`;
+  if(isIOS){
+    let steps;
+    if(brw==='safari')steps=`<li>กดปุ่มแชร์ ${shareIco} ${isIPad?'ที่แถบด้านบน':'ที่แถบด้านล่างของ Safari'} <span class="small muted">(ถ้าไม่เห็น ให้กด <b>⋯</b> ก่อน)</span></li><li>เลื่อนหาแล้วเลือก ${addHome}</li><li>กด <b>เพิ่ม</b> ที่มุมขวาบน</li>`;
+    else if(brw==='chrome')steps=`<li>กดปุ่มแชร์ ${shareIco} ที่แถบที่อยู่ด้านบน (ข้างช่องพิมพ์เว็บ)</li><li>เลื่อนหาแล้วเลือก ${addHome}</li><li>กด <b>เพิ่ม</b></li>`;
+    else if(brw==='edge')steps=`<li>กดปุ่ม <b>⋯</b> ด้านล่างกลางจอ</li><li>เลือก <b>แชร์</b> ${shareIco}</li><li>เลือก ${addHome} แล้วกด <b>เพิ่ม</b></li>`;
+    else if(brw==='firefox')steps=`<li>กดปุ่ม <b>☰</b> ที่มุมจอ</li><li>เลือก <b>แชร์</b> ${shareIco}</li><li>เลือก ${addHome} แล้วกด <b>เพิ่ม</b></li>`;
+    else steps=`<li>เปิดเมนูของเบราว์เซอร์ แล้วกด <b>แชร์</b> ${shareIco}</li><li>เลือก ${addHome} แล้วกด <b>เพิ่ม</b></li>`;
+    const old=brw!=='safari'&&iosVer&&iosVer<16.4;
+    return `<h2>ติดตั้ง Sea To University ลงหน้าจอโฮม</h2>${old?'<p class="small bad" style="margin:0">iPhone รุ่น iOS นี้ติดตั้งได้จาก Safari เท่านั้น ให้คัดลอกลิงก์ไปเปิดใน Safari ก่อน</p>':`<ol>${steps}</ol>`}
+    ${brw!=='safari'?copyBox('ไม่เจอเมนูนี้? คัดลอกลิงก์ไปเปิดใน Safari แล้วกดปุ่มแชร์ด้านล่าง'):`${tail}<div class="acts"><button class="btn" id="igClose">เข้าใจแล้ว</button></div>`}`;
+  }
+  if(macSafari)return `<h2>ติดตั้ง Sea To University ลง Dock</h2><ol><li>กดเมนู <b>ไฟล์</b> (File) ที่แถบด้านบน หรือปุ่มแชร์ ${shareIco}</li><li>เลือก <b>เพิ่มลงใน Dock</b> (Add to Dock)</li><li>กด <b>เพิ่ม</b></li></ol>
+    <p class="small muted" style="margin:0">ต้องเป็น macOS Sonoma ขึ้นไป ถ้าไม่เจอเมนูนี้ ใช้ผ่าน Safari ตามปกติได้เลย</p><div class="acts"><button class="btn" id="igClose">เข้าใจแล้ว</button></div>`;
+  // Android และเบราว์เซอร์อื่น ๆ ที่ไม่มีหน้าต่างติดตั้ง
+  const A={
+    chrome:`<li>กดปุ่ม <b>⋮</b> ที่มุมขวาบน</li><li>เลือก <b>ติดตั้งแอป</b> หรือ <b>เพิ่มลงในหน้าจอหลัก</b></li><li>กด <b>ติดตั้ง</b> หรือ <b>เพิ่ม</b></li>`,
+    edge:`<li>กดปุ่ม <b>☰</b> หรือ <b>⋯</b> ด้านล่าง</li><li>เลือก <b>เพิ่มลงในโทรศัพท์</b> หรือ <b>เพิ่มไปยังหน้าจอ</b></li><li>กด <b>ติดตั้ง</b> หรือ <b>เพิ่ม</b></li>`,
+    samsung:`<li>กดปุ่ม <b>☰</b> ที่มุมขวาล่าง</li><li>เลือก <b>เพิ่มหน้าลงใน</b> แล้วเลือก <b>หน้าจอหลัก</b></li><li>กด <b>เพิ่ม</b></li>`,
+    firefox:`<li>กดปุ่ม <b>⋮</b> ที่มุมจอ</li><li>เลือก <b>ติดตั้ง</b> หรือ <b>เพิ่มไปยังหน้าจอหลัก</b></li><li>กด <b>เพิ่ม</b></li>`,
+    xiaomi:`<li>กดปุ่ม <b>☰</b> หรือ <b>⋮</b> ที่มุมจอ</li><li>เลือก <b>เพิ่มไปยังหน้าจอหลัก</b> (บางรุ่นอยู่ใต้ <b>เครื่องมือ</b>)</li><li>ถ้าไอคอนไม่ขึ้น: ไปที่ ตั้งค่า › แอป › เบราว์เซอร์ › สิทธิ์ แล้วเปิด <b>ทางลัดหน้าจอหลัก</b></li>`,
+    huawei:`<li>กดปุ่ม <b>⋮</b> หรือ <b>☰</b> ที่มุมจอ</li><li>เลือก <b>เพิ่มทางลัดไปยัง</b> แล้วเลือก <b>หน้าจอหลัก</b></li><li>กด <b>เพิ่ม</b></li>`,
+    oppo:`<li>กดปุ่ม <b>⋮</b> หรือ <b>☰</b> ที่มุมจอ</li><li>เลือก <b>เพิ่มไปยังหน้าจอหลัก</b> (หรือ <b>เพิ่มทางลัด</b>)</li><li>กด <b>เพิ่ม</b></li>`,
+    opera:`<li>กดปุ่ม <b>⋮</b> ที่มุมขวาบน</li><li>เลือก <b>หน้าจอหลัก</b> หรือ <b>เพิ่มไปยัง › หน้าจอหลัก</b></li><li>กด <b>เพิ่ม</b></li>`};
+  A.vivo=A.oppo;A.uc=A.oppo;
+  const steps=A[brw]||`<li>เปิดเมนูของเบราว์เซอร์ (<b>⋮</b>, <b>☰</b> หรือ <b>⋯</b>)</li><li>หาคำว่า <b>ติดตั้งแอป</b>, <b>เพิ่มลงในหน้าจอหลัก</b> หรือ <b>เพิ่มทางลัด</b></li><li>กด <b>เพิ่ม</b></li>`;
+  return `<h2>ติดตั้ง Sea To University ลงหน้าจอหลัก</h2><ol>${steps}</ol>${tail}
+  ${copyBox(brw==='chrome'?'ไม่เจอเมนูนี้? ลองรีเฟรชหน้าแล้วกดปุ่มติดตั้งอีกครั้ง':'ไม่เจอเมนูนี้? คัดลอกลิงก์ไปเปิดใน Chrome แล้วกดปุ่มติดตั้งแอป ติดตั้งง่ายที่สุด')}`;
 }
 function showGuide(){ig.innerHTML=guideHTML();ig.hidden=false;ig.scrollIntoView({behavior:'smooth',block:'start'});
   document.getElementById('igClose').onclick=()=>{ig.hidden=true};
   const c=document.getElementById('igCopy');if(c)c.onclick=()=>{const m=document.getElementById('igMsg'),u=location.href.split('#')[0];
     (navigator.clipboard&&navigator.clipboard.writeText?navigator.clipboard.writeText(u):Promise.reject()).then(()=>{m.textContent='คัดลอกลิงก์แล้ว'},()=>{m.textContent=u})}}
-if(!installed()&&(isIOS||inApp))ib.hidden=false;
-window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;ib.hidden=false});
-ib.addEventListener('click',async()=>{if(!deferredPrompt){if(ig.hidden)showGuide();else ig.hidden=true;return}deferredPrompt.prompt();await deferredPrompt.userChoice;deferredPrompt=null;ib.hidden=true});
+if(!installed()&&(isIOS||isAndroid||inApp||macSafari||/Mobi|Tablet|Silk|KFAPWI|HarmonyOS|OpenHarmony/i.test(ua)))ib.hidden=false;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferredPrompt=e;if(!installed())ib.hidden=false});
+ib.addEventListener('click',async()=>{if(!deferredPrompt){if(ig.hidden)showGuide();else ig.hidden=true;return}
+  ig.hidden=true;deferredPrompt.prompt();let r=null;try{r=await deferredPrompt.userChoice}catch(e){}deferredPrompt=null;
+  if(r&&r.outcome==='accepted')ib.hidden=true});   // กดยกเลิก ปุ่มยังอยู่ กดอีกครั้งจะขึ้นวิธีติดตั้งจากเมนูแทน
 window.addEventListener('appinstalled',()=>{ib.hidden=true;ig.hidden=true});
 </script>
 
